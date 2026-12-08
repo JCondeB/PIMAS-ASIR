@@ -596,6 +596,6 @@ Documentación: https://jcondeb.github.io/PIMAS-ASIR/
 
 ### CAPTURA E5-52 — Entrega 5 publicada en GitHub Pages
 
-*Evidencia pendiente de la publicación en GitHub Pages.*
+![E5-52 — Entrega 5 publicada en GitHub Pages](imagenes/entrega5/E5-52.jpg)
 
-*Valoración final pendiente de comprobar la publicación.*
+Se comprueba la publicación de la Entrega 5 en GitHub Pages, integrada en la documentación general del proyecto PIMAS y accesible desde el menú de navegación.
