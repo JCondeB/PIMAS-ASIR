@@ -1,0 +1,2669 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Proyecto Intermodular de ASIR">
+      
+      
+        <meta name="author" content="Jesús Conde">
+      
+      
+      
+        <link rel="prev" href="../entrega-4/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Entrega 5 - Seguridad, bastionado y verificación - PIMAS - Asesoría Tajo Gestión</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pimas-entrega-5" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="PIMAS - Asesoría Tajo Gestión" class="md-header__button md-logo" aria-label="PIMAS - Asesoría Tajo Gestión" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PIMAS - Asesoría Tajo Gestión
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Entrega 5 - Seguridad, bastionado y verificación
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="PIMAS - Asesoría Tajo Gestión" class="md-nav__button md-logo" aria-label="PIMAS - Asesoría Tajo Gestión" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    PIMAS - Asesoría Tajo Gestión
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entrega-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrega 1 - Propuesta inicial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entrega-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrega 2 - Análisis y diseño
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entrega-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrega 3 - Entorno de virtualización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entrega-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrega 4 - Implementación de servicios y seguridad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrega 5 - Seguridad, bastionado y verificación
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrega 5 - Seguridad, bastionado y verificación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-contexto-y-objetivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Contexto y objetivos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-organizacion-documental-y-permisos-de-samba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Organización documental y permisos de Samba
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Organización documental y permisos de Samba">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-01-comprobacion-de-la-estructura-documental-inicial-de-samba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-01 — Comprobación de la estructura documental inicial de Samba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-02-grupos-y-cuentas-de-samba-existentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-02 — Grupos y cuentas de Samba existentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-03-creacion-de-grupos-departamentales-y-asignacion-de-direccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-03 — Creación de grupos departamentales y asignación de dirección
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-04-creacion-y-registro-de-usuarios-departamentales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-04 — Creación y registro de usuarios departamentales
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-05-estructura-de-carpetas-y-permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-05 — Estructura de carpetas y permisos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-06-configuracion-de-recursos-compartidos-y-validacion-de-samba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-06 — Configuración de recursos compartidos y validación de Samba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-07-reinicio-y-comprobacion-del-servicio-samba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-07 — Reinicio y comprobación del servicio Samba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-08-acceso-fiscal-autorizado-p-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-08 — Acceso fiscal autorizado (P-08)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-09-acceso-laboral-denegado-al-usuario-fiscal-p-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-09 — Acceso laboral denegado al usuario fiscal (P-08)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-10-acceso-laboral-autorizado-p-09" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-10 — Acceso laboral autorizado (P-09)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-11-acceso-fiscal-denegado-al-usuario-laboral-p-09" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-11 — Acceso fiscal denegado al usuario laboral (P-09)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-12-accesos-de-direccion-a-ambos-departamentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-12 — Accesos de dirección a ambos departamentos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-13-accesos-a-general-y-restricciones-de-confidencial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-13 — Accesos a General y restricciones de Confidencial
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-revision-del-cortafuegos-ssh-e-ipv6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Revisión del cortafuegos, SSH e IPv6
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Revisión del cortafuegos, SSH e IPv6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-14-reglas-iniciales-y-politica-ipv6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-14 — Reglas iniciales y política IPv6
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-15-reglas-revisadas-y-politica-ipv6-definitiva" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-15 — Reglas revisadas y política IPv6 definitiva
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-16-ssh-desde-equipo-administrativo-autorizado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-16 — SSH desde equipo administrativo autorizado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-17-ssh-desde-un-segundo-equipo-no-autorizado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-17 — SSH desde un segundo equipo no autorizado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-18-registros-de-ssh-permitido-y-bloqueado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-18 — Registros de SSH permitido y bloqueado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-19-verificacion-de-politica-ipv6-y-bloqueo-de-mariadb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-19 — Verificación de política IPv6 y bloqueo de MariaDB
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-configuracion-de-https-para-glpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Configuración de HTTPS para GLPI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Configuración de HTTPS para GLPI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-20-certificado-y-configuracion-tls-de-apache-sin-claves-privadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-20 — Certificado y configuración TLS de Apache sin claves privadas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-21-validacion-de-configuracion-y-reglas-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-21 — Validación de configuración y reglas HTTPS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-22-acceso-https-a-glpi-y-certificado-valido-para-el-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-22 — Acceso HTTPS a GLPI y certificado válido para el cliente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-23-comprobacion-de-la-politica-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-23 — Comprobación de la política HTTP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-vpn-y-acceso-remoto-seguro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. VPN y acceso remoto seguro
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. VPN y acceso remoto seguro">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-24-configuracion-del-tunel-y-cliente-sin-claves-privadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-24 — Configuración del túnel y cliente sin claves privadas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-25-reglas-de-acceso-vpn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-25 — Reglas de acceso VPN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-26-conexion-desde-red-externa-simulada-y-establecimiento-del-tunel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-26 — Conexión desde red externa simulada y establecimiento del túnel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-27-acceso-remoto-a-recursos-autorizados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-27 — Acceso remoto a recursos autorizados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-28-denegacion-de-recursos-no-autorizados-y-registros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-28 — Denegación de recursos no autorizados y registros
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-bastionado-de-sistemas-y-servicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Bastionado de sistemas y servicios
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Bastionado de sistemas y servicios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-29-estado-de-actualizaciones-y-servicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-29 — Estado de actualizaciones y servicios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-30-configuracion-de-seguridad-ssh-y-cuentas-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-30 — Configuración de seguridad SSH y cuentas Linux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-31-puertos-en-escucha-y-restriccion-de-mariadb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-31 — Puertos en escucha y restricción de MariaDB
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-32-configuracion-de-seguridad-web-y-samba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-32 — Configuración de seguridad web y Samba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-33-perfiles-glpi-fiscal-laboral-direccion-y-tecnico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-33 — Perfiles GLPI fiscal, laboral, dirección y técnico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-34-autenticacion-valida-e-invalida-y-permisos-por-perfil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-34 — Autenticación válida e inválida y permisos por perfil
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-35-creacion-de-ticket-y-activo-ficticios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-35 — Creación de ticket y activo ficticios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-36-persistencia-de-datos-tras-reinicio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-36 — Persistencia de datos tras reinicio
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-revision-y-analisis-de-registros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Revisión y análisis de registros
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Revisión y análisis de registros">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-37-registros-apache-y-glpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-37 — Registros Apache y GLPI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-38-registros-ssh-y-samba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-38 — Registros SSH y Samba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-39-registros-mariadb-y-opnsense" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-39 — Registros MariaDB y OPNsense
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-estrategia-de-copias-de-seguridad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Estrategia de copias de seguridad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Estrategia de copias de seguridad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-40-identificacion-y-capacidad-del-almacenamiento-externo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-40 — Identificación y capacidad del almacenamiento externo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-41-copia-de-samba-y-permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-41 — Copia de Samba y permisos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-42-copia-logica-de-mariadb-y-archivos-de-glpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-42 — Copia lógica de MariaDB y archivos de GLPI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-43-copia-de-configuraciones-relevantes-incluido-opnsense" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-43 — Copia de configuraciones relevantes, incluido OPNsense
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-44-automatizacion-retencion-y-verificacion-de-copias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-44 — Automatización, retención y verificación de copias
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-pruebas-de-restauracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Pruebas de restauración
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Pruebas de restauración">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-45-restauracion-de-documentos-y-verificacion-de-contenido-y-permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-45 — Restauración de documentos y verificación de contenido y permisos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-46-restauracion-de-mariadb-en-entorno-de-prueba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-46 — Restauración de MariaDB en entorno de prueba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-47-verificacion-de-datos-recuperados-y-archivos-de-glpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-47 — Verificación de datos recuperados y archivos de GLPI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-implementacion-idsips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Implementación IDS/IPS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Implementación IDS/IPS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-48-configuracion-idsips-y-reglas-activas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-48 — Configuración IDS/IPS y reglas activas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-49-alerta-de-deteccion-de-trafico-de-prueba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-49 — Alerta de detección de tráfico de prueba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-50-bloqueo-ips-y-registro-correspondiente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-50 — Bloqueo IPS y registro correspondiente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-51-consumo-de-recursos-y-funcionamiento-de-servicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-51 — Consumo de recursos y funcionamiento de servicios
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-plan-de-pruebas-y-cumplimiento-de-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Plan de pruebas y cumplimiento de requisitos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-incidencias-soluciones-y-limitaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Incidencias, soluciones y limitaciones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Incidencias, soluciones y limitaciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-incidencias-detectadas-y-soluciones-aplicadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1. Incidencias detectadas y soluciones aplicadas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-limitaciones-del-entorno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2. Limitaciones del entorno
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-desviaciones-y-ajustes-respecto-al-diseno-inicial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3. Desviaciones y ajustes respecto al diseño inicial
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-repositorio-y-valoracion-de-la-entrega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Repositorio y valoración de la entrega
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Repositorio y valoración de la entrega">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-52-entrega-5-publicada-en-github-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-52 — Entrega 5 publicada en GitHub Pages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-contexto-y-objetivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Contexto y objetivos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-organizacion-documental-y-permisos-de-samba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Organización documental y permisos de Samba
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Organización documental y permisos de Samba">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-01-comprobacion-de-la-estructura-documental-inicial-de-samba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-01 — Comprobación de la estructura documental inicial de Samba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-02-grupos-y-cuentas-de-samba-existentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-02 — Grupos y cuentas de Samba existentes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-03-creacion-de-grupos-departamentales-y-asignacion-de-direccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-03 — Creación de grupos departamentales y asignación de dirección
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-04-creacion-y-registro-de-usuarios-departamentales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-04 — Creación y registro de usuarios departamentales
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-05-estructura-de-carpetas-y-permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-05 — Estructura de carpetas y permisos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-06-configuracion-de-recursos-compartidos-y-validacion-de-samba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-06 — Configuración de recursos compartidos y validación de Samba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-07-reinicio-y-comprobacion-del-servicio-samba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-07 — Reinicio y comprobación del servicio Samba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-08-acceso-fiscal-autorizado-p-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-08 — Acceso fiscal autorizado (P-08)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-09-acceso-laboral-denegado-al-usuario-fiscal-p-08" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-09 — Acceso laboral denegado al usuario fiscal (P-08)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-10-acceso-laboral-autorizado-p-09" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-10 — Acceso laboral autorizado (P-09)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-11-acceso-fiscal-denegado-al-usuario-laboral-p-09" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-11 — Acceso fiscal denegado al usuario laboral (P-09)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-12-accesos-de-direccion-a-ambos-departamentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-12 — Accesos de dirección a ambos departamentos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-13-accesos-a-general-y-restricciones-de-confidencial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-13 — Accesos a General y restricciones de Confidencial
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-revision-del-cortafuegos-ssh-e-ipv6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Revisión del cortafuegos, SSH e IPv6
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Revisión del cortafuegos, SSH e IPv6">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-14-reglas-iniciales-y-politica-ipv6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-14 — Reglas iniciales y política IPv6
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-15-reglas-revisadas-y-politica-ipv6-definitiva" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-15 — Reglas revisadas y política IPv6 definitiva
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-16-ssh-desde-equipo-administrativo-autorizado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-16 — SSH desde equipo administrativo autorizado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-17-ssh-desde-un-segundo-equipo-no-autorizado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-17 — SSH desde un segundo equipo no autorizado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-18-registros-de-ssh-permitido-y-bloqueado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-18 — Registros de SSH permitido y bloqueado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-19-verificacion-de-politica-ipv6-y-bloqueo-de-mariadb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-19 — Verificación de política IPv6 y bloqueo de MariaDB
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-configuracion-de-https-para-glpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Configuración de HTTPS para GLPI
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Configuración de HTTPS para GLPI">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-20-certificado-y-configuracion-tls-de-apache-sin-claves-privadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-20 — Certificado y configuración TLS de Apache sin claves privadas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-21-validacion-de-configuracion-y-reglas-https" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-21 — Validación de configuración y reglas HTTPS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-22-acceso-https-a-glpi-y-certificado-valido-para-el-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-22 — Acceso HTTPS a GLPI y certificado válido para el cliente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-23-comprobacion-de-la-politica-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-23 — Comprobación de la política HTTP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-vpn-y-acceso-remoto-seguro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. VPN y acceso remoto seguro
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. VPN y acceso remoto seguro">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-24-configuracion-del-tunel-y-cliente-sin-claves-privadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-24 — Configuración del túnel y cliente sin claves privadas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-25-reglas-de-acceso-vpn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-25 — Reglas de acceso VPN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-26-conexion-desde-red-externa-simulada-y-establecimiento-del-tunel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-26 — Conexión desde red externa simulada y establecimiento del túnel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-27-acceso-remoto-a-recursos-autorizados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-27 — Acceso remoto a recursos autorizados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-28-denegacion-de-recursos-no-autorizados-y-registros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-28 — Denegación de recursos no autorizados y registros
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-bastionado-de-sistemas-y-servicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Bastionado de sistemas y servicios
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Bastionado de sistemas y servicios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-29-estado-de-actualizaciones-y-servicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-29 — Estado de actualizaciones y servicios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-30-configuracion-de-seguridad-ssh-y-cuentas-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-30 — Configuración de seguridad SSH y cuentas Linux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-31-puertos-en-escucha-y-restriccion-de-mariadb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-31 — Puertos en escucha y restricción de MariaDB
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-32-configuracion-de-seguridad-web-y-samba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-32 — Configuración de seguridad web y Samba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-33-perfiles-glpi-fiscal-laboral-direccion-y-tecnico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-33 — Perfiles GLPI fiscal, laboral, dirección y técnico
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-34-autenticacion-valida-e-invalida-y-permisos-por-perfil" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-34 — Autenticación válida e inválida y permisos por perfil
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-35-creacion-de-ticket-y-activo-ficticios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-35 — Creación de ticket y activo ficticios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-36-persistencia-de-datos-tras-reinicio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-36 — Persistencia de datos tras reinicio
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-revision-y-analisis-de-registros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Revisión y análisis de registros
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Revisión y análisis de registros">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-37-registros-apache-y-glpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-37 — Registros Apache y GLPI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-38-registros-ssh-y-samba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-38 — Registros SSH y Samba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-39-registros-mariadb-y-opnsense" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-39 — Registros MariaDB y OPNsense
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-estrategia-de-copias-de-seguridad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Estrategia de copias de seguridad
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Estrategia de copias de seguridad">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-40-identificacion-y-capacidad-del-almacenamiento-externo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-40 — Identificación y capacidad del almacenamiento externo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-41-copia-de-samba-y-permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-41 — Copia de Samba y permisos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-42-copia-logica-de-mariadb-y-archivos-de-glpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-42 — Copia lógica de MariaDB y archivos de GLPI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-43-copia-de-configuraciones-relevantes-incluido-opnsense" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-43 — Copia de configuraciones relevantes, incluido OPNsense
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-44-automatizacion-retencion-y-verificacion-de-copias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-44 — Automatización, retención y verificación de copias
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-pruebas-de-restauracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Pruebas de restauración
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Pruebas de restauración">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-45-restauracion-de-documentos-y-verificacion-de-contenido-y-permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-45 — Restauración de documentos y verificación de contenido y permisos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-46-restauracion-de-mariadb-en-entorno-de-prueba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-46 — Restauración de MariaDB en entorno de prueba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-47-verificacion-de-datos-recuperados-y-archivos-de-glpi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-47 — Verificación de datos recuperados y archivos de GLPI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-implementacion-idsips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Implementación IDS/IPS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Implementación IDS/IPS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-48-configuracion-idsips-y-reglas-activas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-48 — Configuración IDS/IPS y reglas activas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-49-alerta-de-deteccion-de-trafico-de-prueba" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-49 — Alerta de detección de tráfico de prueba
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-50-bloqueo-ips-y-registro-correspondiente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-50 — Bloqueo IPS y registro correspondiente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-51-consumo-de-recursos-y-funcionamiento-de-servicios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-51 — Consumo de recursos y funcionamiento de servicios
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-plan-de-pruebas-y-cumplimiento-de-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Plan de pruebas y cumplimiento de requisitos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-incidencias-soluciones-y-limitaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Incidencias, soluciones y limitaciones
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Incidencias, soluciones y limitaciones">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-incidencias-detectadas-y-soluciones-aplicadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1. Incidencias detectadas y soluciones aplicadas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#122-limitaciones-del-entorno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2. Limitaciones del entorno
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#123-desviaciones-y-ajustes-respecto-al-diseno-inicial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3. Desviaciones y ajustes respecto al diseño inicial
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-repositorio-y-valoracion-de-la-entrega" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Repositorio y valoración de la entrega
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Repositorio y valoración de la entrega">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#captura-e5-52-entrega-5-publicada-en-github-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CAPTURA E5-52 — Entrega 5 publicada en GitHub Pages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="pimas-entrega-5">PIMAS · Entrega 5</h1>
+<p>Seguridad, bastionado y verificación de la infraestructura</p>
+<p>Asesoría Tajo Gestión, S. L. · Empresa ficticia en Talavera de la Reina</p>
+<p>Alumno: Jesús Conde · Fecha prevista de entrega: 9 de diciembre de 2026</p>
+<p>Estado: Implementación y validación técnica completadas.</p>
+<h2 id="1-contexto-y-objetivos">1. Contexto y objetivos</h2>
+<p>Esta fase continúa la infraestructura implementada en la Entrega 4: OPNsense, Ubuntu Server, Apache, PHP, GLPI, MariaDB y Samba. Se mantienen las redes 192.168.10.0/24 (usuarios) y 192.168.20.0/24 (servidores). Durante esta entrega se han aplicado medidas de protección de las comunicaciones y los documentos, restricción de accesos, bastionado, copias de seguridad y recuperación de datos. Asimismo, se han incorporado las observaciones de la profesora y los requisitos adicionales de VPN e IDS/IPS.</p>
+<h2 id="2-organizacion-documental-y-permisos-de-samba">2. Organización documental y permisos de Samba</h2>
+<p>Se mantienen los recursos compartidos General y Confidencial y se incorporan Fiscal y Laboral. Dirección dispone de acceso a las cuatro carpetas, mientras que los empleados tienen acceso a General y a su departamento correspondiente. Los permisos se han verificado mediante cuentas y documentos ficticios.</p>
+<h3 id="captura-e5-01-comprobacion-de-la-estructura-documental-inicial-de-samba">CAPTURA E5-01 — Comprobación de la estructura documental inicial de Samba</h3>
+<p><img alt="E5-01" src="../imagenes/entrega5/E5-01.jpg" /></p>
+<p>Se comprueba la estructura documental de la Entrega 4: General, asociada al grupo «empleados», y Confidencial, al grupo «direccion». Ambas carpetas pertenecen a root y tienen permisos 2770. Esta organización todavía no contempla la separación fiscal y laboral prevista en el diseño inicial.</p>
+<h3 id="captura-e5-02-grupos-y-cuentas-de-samba-existentes">CAPTURA E5-02 — Grupos y cuentas de Samba existentes</h3>
+<p><img alt="E5-02" src="../imagenes/entrega5/E5-02.jpg" /></p>
+<p>Mediante getent group y pdbedit -L se identifican los grupos «empleados» y «direccion», así como las cuentas «empleado1» y «direccion1» registradas en Samba. Se confirma que aún no existen los grupos fiscal y laboral.</p>
+<h3 id="captura-e5-03-creacion-de-grupos-departamentales-y-asignacion-de-direccion">CAPTURA E5-03 — Creación de grupos departamentales y asignación de dirección</h3>
+<p><img alt="E5-03" src="../imagenes/entrega5/E5-03.jpg" /></p>
+<p>Se crean los grupos «fiscal» y «laboral» mediante groupadd y se incorpora la cuenta «direccion1» a ambos mediante usermod -aG, conservando sus pertenencias anteriores. Así se permite que el personal de dirección acceda a la documentación de ambos departamentos.</p>
+<h3 id="captura-e5-04-creacion-y-registro-de-usuarios-departamentales">CAPTURA E5-04 — Creación y registro de usuarios departamentales</h3>
+<p><img alt="E5-04" src="../imagenes/entrega5/E5-04.jpg" /></p>
+<p>Se crean las cuentas «fiscal1» y «laboral1», asignándolas al grupo común «empleados» y a sus respectivos grupos departamentales. Se restringe el acceso interactivo mediante /usr/sbin/nologin. Los comandos id y pdbedit -L confirman las pertenencias y el registro de ambas cuentas en Samba.</p>
+<h3 id="captura-e5-05-estructura-de-carpetas-y-permisos">CAPTURA E5-05 — Estructura de carpetas y permisos</h3>
+<p><img alt="E5-05" src="../imagenes/entrega5/E5-05.jpg" /></p>
+<p>Se crean los directorios fiscal y laboral en /srv/samba/, asignando a cada uno su grupo departamental y permisos 2770. Estos permisos restringen el acceso al propietario y al grupo, y el bit setgid hace que los nuevos archivos y subdirectorios hereden el grupo correspondiente. Se mantienen General y Confidencial con sus permisos originales.</p>
+<h3 id="captura-e5-06-configuracion-de-recursos-compartidos-y-validacion-de-samba">CAPTURA E5-06 — Configuración de recursos compartidos y validación de Samba</h3>
+<p><img alt="E5-06" src="../imagenes/entrega5/E5-06.jpg" /></p>
+<p>Se incorporan los recursos compartidos Fiscal y Laboral al archivo /etc/samba/smb.conf, restringiendo el acceso mediante valid users y estableciendo máscaras de creación de archivos y directorios. Se comprueba la configuración mediante testparm -s, conservando los recursos anteriores.</p>
+<h3 id="captura-e5-07-reinicio-y-comprobacion-del-servicio-samba">CAPTURA E5-07 — Reinicio y comprobación del servicio Samba</h3>
+<p><img alt="E5-07" src="../imagenes/entrega5/E5-07.jpg" /></p>
+<p>Tras aplicar la nueva configuración, se reinicia el servicio Samba y se comprueba que permanece activo y preparado para recibir conexiones.</p>
+<h3 id="captura-e5-08-acceso-fiscal-autorizado-p-08">CAPTURA E5-08 — Acceso fiscal autorizado (P-08)</h3>
+<p><img alt="E5-08" src="../imagenes/entrega5/E5-08.jpg" /></p>
+<p>Se verifica la autenticación del usuario «fiscal1» y sus permisos de escritura en el recurso Fiscal mediante la creación de un archivo de prueba desde Windows 11.</p>
+<h3 id="captura-e5-09-acceso-laboral-denegado-al-usuario-fiscal-p-08">CAPTURA E5-09 — Acceso laboral denegado al usuario fiscal (P-08)</h3>
+<p><img alt="E5-09" src="../imagenes/entrega5/E5-09.jpg" /></p>
+<p>Se comprueba que el usuario «fiscal1» no puede acceder al recurso compartido Laboral. El resultado confirma la separación de permisos entre ambos departamentos.</p>
+<h3 id="captura-e5-10-acceso-laboral-autorizado-p-09">CAPTURA E5-10 — Acceso laboral autorizado (P-09)</h3>
+<p><img alt="E5-10" src="../imagenes/entrega5/E5-10.jpg" /></p>
+<p>Se verifica el acceso del usuario «laboral1» al recurso compartido Laboral y sus permisos de escritura mediante la creación de un archivo de prueba desde Windows 11.</p>
+<h3 id="captura-e5-11-acceso-fiscal-denegado-al-usuario-laboral-p-09">CAPTURA E5-11 — Acceso fiscal denegado al usuario laboral (P-09)</h3>
+<p>Se comprueba que el usuario «laboral1» no puede acceder al recurso compartido Fiscal, confirmando la aplicación de las restricciones departamentales.</p>
+<p><img alt="E5-11" src="../imagenes/entrega5/E5-11.jpg" /></p>
+<h3 id="captura-e5-12-accesos-de-direccion-a-ambos-departamentos">CAPTURA E5-12 — Accesos de dirección a ambos departamentos</h3>
+<p><img alt="E5-12" src="../imagenes/entrega5/E5-12.jpg" /></p>
+<p>Se verifica que la cuenta «direccion1» puede acceder a los recursos compartidos Fiscal y Laboral gracias a su pertenencia a ambos grupos departamentales, permitiendo a dirección consultar la documentación de los dos departamentos.</p>
+<h3 id="captura-e5-13-accesos-a-general-y-restricciones-de-confidencial">CAPTURA E5-13 — Accesos a General y restricciones de Confidencial</h3>
+<p><img alt="E5-13.1" src="../imagenes/entrega5/E5-13.1.jpg" /></p>
+<p><img alt="E5-13.2" src="../imagenes/entrega5/E5-13.2.jpg" /></p>
+<p><img alt="E5-13.3" src="../imagenes/entrega5/E5-13.3.jpg" /></p>
+<p>Se comprueba desde Windows 11 que los usuarios de los departamentos fiscal y laboral pueden acceder al recurso compartido General, mientras que el acceso a Confidencial queda reservado exclusivamente a Dirección. Los resultados obtenidos coinciden con la política de permisos establecida.</p>
+<p>Durante las pruebas se detectó una errata en la ruta del recurso Confidencial dentro del archivo /etc/samba/smb.conf. Mediante el análisis de registros y la herramienta strace, se identificó y corrigió la ruta incorrecta (/svr/ en lugar de /srv/). Tras reiniciar Samba, se verificó el funcionamiento del recurso sin modificar sus permisos de seguridad.</p>
+<h2 id="3-revision-del-cortafuegos-ssh-e-ipv6">3. Revisión del cortafuegos, SSH e IPv6</h2>
+<p>Se ha revisado el filtrado entre zonas, la restricción del acceso SSH al equipo administrativo autorizado y la política general de IPv6. Las pruebas realizadas a través de OPNsense permiten comprobar la aplicación de las reglas configuradas.</p>
+<h3 id="captura-e5-14-reglas-iniciales-y-politica-ipv6">CAPTURA E5-14 — Reglas iniciales y política IPv6</h3>
+<p><img alt="E5-14" src="../imagenes/entrega5/E5-14.jpg" /></p>
+<p>Se revisan las reglas existentes de la interfaz LAN de OPNsense. La política IPv4 permite el acceso a GLPI mediante HTTP, a Samba mediante SMB y restringe SSH al equipo administrativo (192.168.10.2). El resto del tráfico hacia la red de servidores queda bloqueado. Sin embargo, se identifica una regla general que permite el tráfico IPv6 sin restricciones equivalentes, por lo que se requiere su revisión.</p>
+<h3 id="captura-e5-15-reglas-revisadas-y-politica-ipv6-definitiva">CAPTURA E5-15 — Reglas revisadas y política IPv6 definitiva</h3>
+<p><img alt="E5-15" src="../imagenes/entrega5/E5-15.jpg" /></p>
+<p>Se deshabilita la regla general que permitía el tráfico IPv6 desde la red LAN, dado que la infraestructura está diseñada sobre IPv4. Se mantienen las reglas de acceso autorizado a los servicios y las restricciones de comunicación con la red de servidores.</p>
+<h3 id="captura-e5-16-ssh-desde-equipo-administrativo-autorizado">CAPTURA E5-16 — SSH desde equipo administrativo autorizado</h3>
+<p><img alt="E5-16" src="../imagenes/entrega5/E5-16.jpg" /></p>
+<p>Se establece correctamente una conexión SSH desde el equipo administrativo autorizado (192.168.10.2) hacia Ubuntu Server (192.168.20.10). Mediante los comandos whoami, hostname y echo "$SSH_CONNECTION" se verifica la identidad del usuario, el servidor y las direcciones IP de la conexión.</p>
+<h3 id="captura-e5-17-ssh-desde-un-segundo-equipo-no-autorizado">CAPTURA E5-17 — SSH desde un segundo equipo no autorizado</h3>
+<p>Desde un segundo equipo conectado a la red LAN, con dirección IP 192.168.10.3, se realiza una prueba de conexión TCP al puerto 22 de Ubuntu Server mediante nc. El código de salida 1 confirma que la conexión no se ha establecido.</p>
+<p><img alt="E5-17" src="../imagenes/entrega5/E5-17.jpg" /></p>
+<h3 id="captura-e5-18-registros-de-ssh-permitido-y-bloqueado">CAPTURA E5-18 — Registros de SSH permitido y bloqueado</h3>
+<p><img alt="E5-18" src="../imagenes/entrega5/E5-18.jpg" /></p>
+<p>Los registros de OPNsense confirman que el acceso SSH a Ubuntu Server está permitido desde el equipo administrativo (192.168.10.2) y bloqueado desde el segundo equipo de la LAN (192.168.10.3). Se verifica así el correcto funcionamiento de las reglas de restricción del acceso administrativo.</p>
+<h3 id="captura-e5-19-verificacion-de-politica-ipv6-y-bloqueo-de-mariadb">CAPTURA E5-19 — Verificación de política IPv6 y bloqueo de MariaDB</h3>
+<p><img alt="E5-19.1" src="../imagenes/entrega5/E5-19.1.jpg" /></p>
+<p><img alt="E5-19.2" src="../imagenes/entrega5/E5-19.2.jpg" /></p>
+<p><img alt="E5-19.3" src="../imagenes/entrega5/E5-19.3.jpg" /></p>
+<p><img alt="E5-19.4" src="../imagenes/entrega5/E5-19.4.jpg" /></p>
+<p>Se verifica que el acceso directo a MariaDB (TCP 3306) desde la red LAN permanece bloqueado, tanto mediante PowerShell como mediante los registros de OPNsense.</p>
+<p>Respecto a IPv6, se desactiva la regla general de autorización para evitar permisos innecesarios. Se comprueba que la interfaz LAN no tiene configurado direccionamiento IPv6 y que Ubuntu Server únicamente dispone de una dirección local de enlace, sin rutas IPv6 hacia otras redes. La infraestructura mantiene así su diseño basado en IPv4.</p>
+<h2 id="4-configuracion-de-https-para-glpi">4. Configuración de HTTPS para GLPI</h2>
+<p>Se ha configurado TLS mediante un certificado autofirmado de laboratorio, verificando la confianza del cliente, el acceso seguro a GLPI mediante HTTPS y la redirección automática del tráfico HTTP.</p>
+<h3 id="captura-e5-20-certificado-y-configuracion-tls-de-apache-sin-claves-privadas">CAPTURA E5-20 — Certificado y configuración TLS de Apache sin claves privadas</h3>
+<p><img alt="E5-20" src="../imagenes/entrega5/E5-20.jpg" /></p>
+<p>Se genera un certificado TLS autofirmado de laboratorio mediante OpenSSL, con una clave RSA de 3072 bits y una validez de 365 días. Se configura Apache para ofrecer GLPI mediante HTTPS, permitiendo TLS 1.2 y TLS 1.3 y estableciendo la redirección permanente de HTTP a HTTPS. La clave privada queda protegida mediante permisos 600 y pertenece al usuario root.</p>
+<h3 id="captura-e5-21-validacion-de-configuracion-y-reglas-https">CAPTURA E5-21 — Validación de configuración y reglas HTTPS</h3>
+<p><img alt="E5-21.1" src="../imagenes/entrega5/E5-21.1.jpg" /></p>
+<p><img alt="E5-21.2" src="../imagenes/entrega5/E5-21.2.jpg" /></p>
+<p><img alt="E5-21.3" src="../imagenes/entrega5/E5-21.3.jpg" /></p>
+<p>Se incorpora una regla en OPNsense que permite el tráfico HTTPS (TCP 443) desde la red LAN hacia Ubuntu Server, manteniendo las restricciones de acceso existentes. Se verifica la conectividad desde Windows mediante PowerShell, obteniendo un resultado satisfactorio. Asimismo, se valida la configuración de Apache, su estado operativo y la respuesta HTTP 200 mediante una conexión HTTPS con validación del certificado.</p>
+<h3 id="captura-e5-22-acceso-https-a-glpi-y-certificado-valido-para-el-cliente">CAPTURA E5-22 — Acceso HTTPS a GLPI y certificado válido para el cliente</h3>
+<p><img alt="E5-22" src="../imagenes/entrega5/E5-22.jpg" /></p>
+<p>Se verifica el acceso HTTPS a GLPI desde Windows mediante un certificado autofirmado de confianza, sin advertencias de seguridad y con validez hasta el 5 de diciembre de 2027.</p>
+<h3 id="captura-e5-23-comprobacion-de-la-politica-http">CAPTURA E5-23 — Comprobación de la política HTTP</h3>
+<p>Se verifica la redirección automática de HTTP a HTTPS mediante el código de respuesta 301, evitando el acceso directo a GLPI mediante HTTP.</p>
+<p><img alt="E5-23" src="../imagenes/entrega5/E5-23.jpg" /></p>
+<h2 id="5-vpn-y-acceso-remoto-seguro">5. VPN y acceso remoto seguro</h2>
+<p>Se ha implementado WireGuard en OPNsense mediante un cliente Alpine Linux situado en una red externa simulada. El acceso remoto queda limitado a los recursos autorizados, sin exposición directa a Internet.</p>
+<h3 id="captura-e5-24-configuracion-del-tunel-y-cliente-sin-claves-privadas">CAPTURA E5-24 — Configuración del túnel y cliente sin claves privadas</h3>
+<p><img alt="E5-24.1" src="../imagenes/entrega5/E5-24.1.jpg" /></p>
+<p><img alt="E5-24.2" src="../imagenes/entrega5/E5-24.2.jpg" /></p>
+<p><img alt="E5-24.3" src="../imagenes/entrega5/E5-24.3.jpg" /></p>
+<p>Se configura WireGuard en OPNsense mediante la red VPN 10.10.30.0/24 y el puerto UDP 51820. El cliente Alpine Linux, inicialmente utilizado en modo Live, se instala de forma permanente para conservar su configuración y se administra mediante SSH desde Windows PowerShell. Se configura el túnel con la dirección 10.10.30.2/32 y se protegen los archivos de configuración mediante permisos restrictivos, sin exponer las claves privadas.</p>
+<h3 id="captura-e5-25-reglas-de-acceso-vpn">CAPTURA E5-25 — Reglas de acceso VPN</h3>
+<p><img alt="E5-25.1" src="../imagenes/entrega5/E5-25.1.jpg" /></p>
+<p><img alt="E5-25.2" src="../imagenes/entrega5/E5-25.2.jpg" /></p>
+<p><img alt="E5-25.3" src="../imagenes/entrega5/E5-25.3.jpg" /></p>
+<p>Se configura OPNsense para permitir conexiones WireGuard mediante UDP 51820 desde la red externa simulada. Se adapta la configuración WAN al direccionamiento privado del laboratorio y se restringe el acceso VPN a GLPI mediante HTTPS (TCP 443), bloqueando y registrando el resto del tráfico IPv4 del cliente VPN.</p>
+<h3 id="captura-e5-26-conexion-desde-red-externa-simulada-y-establecimiento-del-tunel">CAPTURA E5-26 — Conexión desde red externa simulada y establecimiento del túnel</h3>
+<p><img alt="E5-26.1" src="../imagenes/entrega5/E5-26.1.jpg" /></p>
+<p><img alt="E5-26.2" src="../imagenes/entrega5/E5-26.2.jpg" /></p>
+<p>OPNsense confirma el establecimiento del túnel, identifica al cliente externo 192.168.100.144:41127 y registra el intercambio de datos.</p>
+<p><img alt="E5-26.3" src="../imagenes/entrega5/E5-26.3.jpg" /></p>
+<p><img alt="E5-26.4" src="../imagenes/entrega5/E5-26.4.jpg" /></p>
+<p><img alt="E5-26.5" src="../imagenes/entrega5/E5-26.5.jpg" /></p>
+<p>Se verifica el establecimiento del túnel WireGuard desde el cliente Alpine Linux situado en la red externa simulada. Se configura su arranque automático mediante OpenRC y, tras detectar una incidencia inicial, se actualiza la caché de dependencias del sistema. Un segundo reinicio confirma la persistencia de la configuración y el establecimiento automático del túnel VPN sin intervención manual.</p>
+<h3 id="captura-e5-27-acceso-remoto-a-recursos-autorizados">CAPTURA E5-27 — Acceso remoto a recursos autorizados</h3>
+<p><img alt="E5-27.1" src="../imagenes/entrega5/E5-27.1.jpg" /></p>
+<p><img alt="E5-27.2" src="../imagenes/entrega5/E5-27.2.jpg" /></p>
+<p><img alt="E5-27.3" src="../imagenes/entrega5/E5-27.3.jpg" /></p>
+<p>Se verifica el acceso remoto a GLPI desde el cliente Alpine a través del túnel WireGuard, obteniendo una respuesta HTTP 200 mediante HTTPS y validando el certificado del servidor. Los registros de OPNsense confirman la aplicación de la regla de acceso autorizada al puerto TCP 443.</p>
+<h3 id="captura-e5-28-denegacion-de-recursos-no-autorizados-y-registros">CAPTURA E5-28 — Denegación de recursos no autorizados y registros</h3>
+<p><img alt="E5-28.1" src="../imagenes/entrega5/E5-28.1.jpg" /></p>
+<p><img alt="E5-28.2" src="../imagenes/entrega5/E5-28.2.jpg" /></p>
+<p>Se comprueba la aplicación de la política de acceso restringido desde el cliente VPN mediante pruebas de conectividad TCP. OPNsense bloquea los accesos a HTTP (80), SSH (22), Samba (445) y MariaDB (3306), permitiendo únicamente el acceso HTTPS (443) a GLPI. Los registros del cortafuegos confirman la aplicación de las reglas configuradas sobre la interfaz WireGuard.</p>
+<h2 id="6-bastionado-de-sistemas-y-servicios">6. Bastionado de sistemas y servicios</h2>
+<p>Se han revisado las cuentas, permisos, actualizaciones, puertos y configuraciones de Linux, Apache, MariaDB, Samba, GLPI y OPNsense, aplicando medidas de seguridad y verificando el funcionamiento de los servicios.</p>
+<h3 id="captura-e5-29-estado-de-actualizaciones-y-servicios">CAPTURA E5-29 — Estado de actualizaciones y servicios</h3>
+<p><img alt="E5-29.1" src="../imagenes/entrega5/E5-29.1.jpg" /></p>
+<p><img alt="E5-29.2" src="imagenes/entrega5/E5-29.2.jpg" /></p>
+<p>Se actualizan los paquetes de Ubuntu Server, incluido el kernel a la versión 7.0.0-48-generic. Tras reiniciar el servidor, se verifica que no existen actualizaciones pendientes y que los servicios Apache, MariaDB, Samba, SSH y Rsyslog permanecen activos, sin detectarse unidades en estado de error.</p>
+<h3 id="captura-e5-30-configuracion-de-seguridad-ssh-y-cuentas-linux">CAPTURA E5-30 — Configuración de seguridad SSH y cuentas Linux</h3>
+<p><img alt="E5-30.1" src="imagenes/entrega5/E5-30.1.jpg" /></p>
+<p><img alt="E5-30.2" src="imagenes/entrega5/E5-30.2.jpg" /></p>
+<p>Se refuerza la seguridad del servicio SSH deshabilitando el acceso directo como root, las contraseñas vacías y el reenvío X11. Se limita la autenticación a tres intentos y 60 segundos, autorizando únicamente al usuario pimasadmin. Se mantiene la autenticación mediante contraseña y clave pública. Asimismo, se verifica que las cuentas de Samba carecen de acceso interactivo al sistema y que el servicio SSH continúa operativo tras aplicar los cambios.</p>
+<h3 id="captura-e5-31-puertos-en-escucha-y-restriccion-de-mariadb">CAPTURA E5-31 — Puertos en escucha y restricción de MariaDB</h3>
+<p><img alt="E5-31.1" src="../imagenes/entrega5/E5-31.1.jpg" /></p>
+<p><img alt="E5-31.2" src="../imagenes/entrega5/E5-31.2.jpg" /></p>
+<p>Se revisan los puertos en escucha de Ubuntu Server y se verifica que MariaDB está configurada exclusivamente para conexiones locales mediante la dirección 127.0.0.1. Desde el equipo Windows se comprueba que el acceso remoto al puerto 3306 no está permitido, mientras que el servicio HTTPS permanece accesible a través del puerto 443. No ha sido necesario modificar la configuración de MariaDB.</p>
+<h3 id="captura-e5-32-configuracion-de-seguridad-web-y-samba">CAPTURA E5-32 — Configuración de seguridad web y Samba</h3>
+<p><img alt="E5-32.1" src="../imagenes/entrega5/E5-32.1.jpg" /></p>
+<p><img alt="E5-32.2" src="../imagenes/entrega5/E5-32.2.jpg" /></p>
+<p><img alt="E5-32.3" src="../imagenes/entrega5/E5-32.3.jpg" /></p>
+<p>Se refuerza la seguridad de Apache ocultando la información de versión, deshabilitando el método TRACE e incorporando cabeceras de protección contra clickjacking y la interpretación incorrecta de tipos MIME. En Samba se deshabilita el acceso de invitados, se restringe la autenticación a NTLMv2 y se establece la firma obligatoria de las comunicaciones mediante SMB2 y SMB3. Se verifica el funcionamiento de HTTPS y el acceso autorizado a la carpeta Fiscal mediante SMB 3.1.1 con firma habilitada.</p>
+<h3 id="captura-e5-33-perfiles-glpi-fiscal-laboral-direccion-y-tecnico">CAPTURA E5-33 — Perfiles GLPI fiscal, laboral, dirección y técnico</h3>
+<p><img alt="E5-33.1" src="../imagenes/entrega5/E5-33.1.jpg" /></p>
+<p><img alt="E5-33.2" src="../imagenes/entrega5/E5-33.2.jpg" /></p>
+<p><img alt="E5-33.3" src="../imagenes/entrega5/E5-33.3.jpg" /></p>
+<p>Se crean cuatro perfiles personalizados en GLPI, adaptados a los departamentos Fiscal, Laboral, Dirección y Soporte Técnico. Se configuran sus permisos siguiendo el principio de mínimo privilegio y se crean cuatro usuarios ficticios con credenciales independientes. Finalmente, mediante una consulta a MariaDB, se verifica la correcta asignación de los perfiles a cada usuario.</p>
+<h3 id="captura-e5-34-autenticacion-valida-e-invalida-y-permisos-por-perfil">CAPTURA E5-34 — Autenticación válida e inválida y permisos por perfil</h3>
+<p><img alt="E5-34.1" src="../imagenes/entrega5/E5-34.1.jpg" /></p>
+<p>Se verifica la autenticación del usuario fiscal1 y su acceso a la interfaz simplificada de GLPI, destinada a la comunicación y seguimiento de incidencias.</p>
+<p><img alt="E5-34.2" src="../imagenes/entrega5/E5-34.2.jpg" /></p>
+<p><img alt="E5-34.3" src="../imagenes/entrega5/E5-34.3.jpg" /></p>
+<p>Se intenta acceder directamente a la administración de usuarios mediante su URL. GLPI deniega el acceso por falta de permisos y se comprueba que GLPI rechaza el inicio de sesión cuando se introducen credenciales incorrectas.</p>
+<p><img alt="E5-34.4" src="../imagenes/entrega5/E5-34.4.jpg" /></p>
+<p>Se valida el acceso del usuario laboral1 a la interfaz simplificada, conforme a los permisos asignados a su perfil.</p>
+<p><img alt="E5-34.5" src="../imagenes/entrega5/E5-34.5.jpg" /></p>
+<p>Se verifica el acceso a la interfaz estándar de GLPI, que proporciona mayores opciones de consulta y supervisión.</p>
+<p><img alt="E5-34.6" src="../imagenes/entrega5/E5-34.6.jpg" /></p>
+<p>Se comprueba que el usuario de Dirección no puede acceder a la gestión de perfiles y autorizaciones, reservada al administrador.</p>
+<p><img alt="E5-34.7" src="../imagenes/entrega5/E5-34.7.jpg" /></p>
+<p><img alt="E5-34.8" src="../imagenes/entrega5/E5-34.8.jpg" /></p>
+<p>Se verifica el inicio de sesión del usuario tecnico1 y su acceso a la interfaz estándar de GLPI, donde se encuentran las herramientas de soporte y gestión de activos y se comprueba que el usuario tecnico1, pese a disponer de permisos para la gestión técnica de incidencias y activos, tiene restringido el acceso a la administración de perfiles de seguridad de GLPI.</p>
+<h3 id="captura-e5-35-creacion-de-ticket-y-activo-ficticios">CAPTURA E5-35 — Creación de ticket y activo ficticios</h3>
+<p><img alt="E5-35.1" src="../imagenes/entrega5/E5-35.1.jpg" /></p>
+<p>Se registra una incidencia ficticia desde el perfil Fiscal, relacionada con el acceso a una carpeta compartida mediante Samba. GLPI genera correctamente el ticket con identificador 1, verificando que el empleado puede comunicar incidencias al servicio técnico.</p>
+<p><img alt="E5-35.2" src="../imagenes/entrega5/E5-35.2.jpg" /></p>
+<p>Se verifica que el usuario tecnico1 puede gestionar las incidencias registradas por otros empleados, asignándose el ticket nº 1 y modificando su estado de «Nuevo» a «En curso (asignado)».</p>
+<p><img alt="E5-35.3" src="../imagenes/entrega5/E5-35.3.jpg" /></p>
+<p>Se registra el equipo ficticio PC-FISCAL-01 en el inventario de GLPI, asignándole un número de serie, un identificador de inventario, un usuario y un técnico responsable. Se verifica así que el perfil Técnico dispone de permisos para crear activos informáticos.</p>
+<p><img alt="E5-35.4" src="../imagenes/entrega5/E5-35.4.jpg" /></p>
+<p>Se vincula el activo PC-FISCAL-01 a la incidencia registrada por el departamento Fiscal, asignada al técnico responsable. Se verifica que GLPI permite relacionar las incidencias con los equipos del inventario y realizar su seguimiento.</p>
+<h3 id="captura-e5-36-persistencia-de-datos-tras-reinicio">CAPTURA E5-36 — Persistencia de datos tras reinicio</h3>
+<p><img alt="E5-36.1" src="../imagenes/entrega5/E5-36.1.jpg" /></p>
+<p>Se observa que el servidor lleva un minuto en funcionamiento y que los cinco servicios están activos.</p>
+<p><img alt="E5-36.2" src="../imagenes/entrega5/E5-36.2.jpg" /></p>
+<p>Mediante una consulta SQL a MariaDB, se verifica que los cuatro usuarios departamentales y sus perfiles de autorización permanecen almacenados tras el reinicio del servidor.</p>
+<p><img alt="E5-36.3" src="../imagenes/entrega5/E5-36.3.jpg" /></p>
+<p>Se comprueba mediante consultas SQL que la incidencia registrada y el equipo ficticio permanecen almacenados en MariaDB tras el reinicio, conservando sus identificadores y datos originales.</p>
+<p><img alt="E5-36.4" src="../imagenes/entrega5/E5-36.4.jpg" /></p>
+<p>Se verifica la persistencia de la relación entre la incidencia y el activo asociado mediante una consulta SQL sobre las tablas de GLPI. El reinicio del servidor no ha provocado pérdidas de los datos comprobados.</p>
+<h2 id="7-revision-y-analisis-de-registros">7. Revisión y análisis de registros</h2>
+<p>Se han revisado los registros de acceso, errores y eventos de los servicios y del cortafuegos, identificando su origen, acción y significado, así como su correspondencia con las pruebas realizadas.</p>
+<h3 id="captura-e5-37-registros-apache-y-glpi">CAPTURA E5-37 — Registros Apache y GLPI</h3>
+<p><img alt="E5-37.1" src="../imagenes/entrega5/E5-37.1.jpg" /></p>
+<p>Se analizan los registros de acceso de Apache, identificando peticiones HTTPS procedentes del equipo autorizado 192.168.10.2 hacia el servidor 192.168.20.10:443. Se observan operaciones GET y POST relacionadas con la gestión de incidencias en GLPI, con códigos HTTP 200 (petición correcta) y 302 (redirección).</p>
+<p><img alt="E5-37.2" src="../imagenes/entrega5/E5-37.2.jpg" /></p>
+<p>Se revisa el registro de errores de Apache, identificando advertencias de PHP relacionadas con la optimización PCRE JIT y eventos informativos correspondientes a la parada y posterior arranque del servicio. Las advertencias detectadas no han impedido el funcionamiento de GLPI durante las pruebas realizadas.</p>
+<p><img alt="E5-37.3" src="../imagenes/entrega5/E5-37.3.jpg" /></p>
+<p>Se revisa el registro de eventos de GLPI, identificando autenticaciones correctas e incorrectas, usuarios implicados, fecha, hora y dirección IP de origen. Los eventos registrados coinciden con las pruebas de autenticación realizadas anteriormente, permitiendo verificar su trazabilidad.</p>
+<h3 id="captura-e5-38-registros-ssh-y-samba">CAPTURA E5-38 — Registros SSH y Samba</h3>
+<p><img alt="E5-38.1" src="../imagenes/entrega5/E5-38.1.jpg" /></p>
+<p>Se revisan los registros del servicio SSH mediante journalctl, verificando las conexiones administrativas desde el equipo autorizado, la identificación del usuario y los eventos de recarga y reinicio del servicio. Se confirma la trazabilidad de los accesos administrativos.</p>
+<p><img alt="E5-38.2" src="../imagenes/entrega5/E5-38.2.jpg" /></p>
+<p>El análisis de los registros de Samba permite identificar una incidencia del 5 de diciembre relacionada con una ruta incorrecta del recurso compartido Confidencial (/svr/samba/confidencial).</p>
+<p><img alt="E5-38.3" src="../imagenes/entrega5/E5-38.3.jpg" /></p>
+<p>Se comprueba que la configuración actual de Samba contiene la ruta corregida (/srv/samba/confidencial), así como las rutas correspondientes a los recursos General, Fiscal y Laboral.</p>
+<p><img alt="E5-38.4" src="../imagenes/entrega5/E5-38.4.jpg" /></p>
+<p>Se revisan los registros del servicio Samba, verificando su arranque tras el reinicio del servidor y la ausencia de errores en los últimos eventos registrados.</p>
+<h3 id="captura-e5-39-registros-mariadb-y-opnsense">CAPTURA E5-39 — Registros MariaDB y OPNsense</h3>
+<p><img alt="E5-39.1" src="../imagenes/entrega5/E5-39.1.jpg" /></p>
+<p>Se analizan los registros de MariaDB tras el reinicio del servidor, verificando la correcta inicialización del motor de base de datos y su disponibilidad. Se confirma que el servicio mantiene la escucha restringida a la interfaz local (127.0.0.1:3306).</p>
+<p><img alt="E5-39.2" src="../imagenes/entrega5/E5-39.2.jpg" /></p>
+<p>Se analizan los registros de OPNsense, verificando las conexiones permitidas desde la red LAN hacia el servidor Ubuntu mediante las reglas específicas de administración SSH y acceso HTTPS a GLPI.</p>
+<p><img alt="E5-39.3" src="../imagenes/entrega5/E5-39.3.jpg" /></p>
+<p>Se verifica el registro de conexiones bloqueadas por OPNsense, identificando tráfico NetBIOS, ICMP e intentos de conexión directa a MariaDB. Los eventos confirman la aplicación de la política de restricción de accesos entre la red LAN y la red de servidores.</p>
+<h2 id="8-estrategia-de-copias-de-seguridad">8. Estrategia de copias de seguridad</h2>
+<p>Se ha implementado una estrategia de copias de seguridad mediante un dispositivo USB externo de 64 GB, con ejecución automatizada diaria, retención de siete días y comprobaciones de integridad. También se han realizado copias de las configuraciones de la infraestructura.</p>
+<h3 id="captura-e5-40-identificacion-y-capacidad-del-almacenamiento-externo">CAPTURA E5-40 — Identificación y capacidad del almacenamiento externo</h3>
+<p><img alt="E5-40" src="../imagenes/entrega5/E5-40.jpg" /></p>
+<p>Se identifica el dispositivo USB Kingston DataTraveler 3.0, con una capacidad reconocida de 57,7 GiB y sistema de archivos exFAT. Se verifica su montaje en /mnt/backup y la creación de los directorios destinados a las copias de seguridad de Samba, MariaDB, GLPI, OPNsense y sus registros.</p>
+<h3 id="captura-e5-41-copia-de-samba-y-permisos">CAPTURA E5-41 — Copia de Samba y permisos</h3>
+<p><img alt="E5-41" src="../imagenes/entrega5/E5-41.jpg" /></p>
+<p>Se realiza una copia de seguridad de los directorios compartidos de Samba mediante TAR, almacenándola en el dispositivo USB externo. Se utilizan las opciones --acls y --xattrs para conservar las listas de control de acceso y los atributos extendidos. Posteriormente, se verifica la creación del archivo comprimido y se inspecciona su contenido, comprobando la inclusión de los recursos compartidos y los archivos de prueba, junto con sus propietarios, grupos y permisos.</p>
+<h3 id="captura-e5-42-copia-logica-de-mariadb-y-archivos-de-glpi">CAPTURA E5-42 — Copia lógica de MariaDB y archivos de GLPI</h3>
+<p><img alt="E5-42" src="../imagenes/entrega5/E5-42.jpg" /></p>
+<p>Se realizan copias de seguridad de la base de datos MariaDB y de los archivos de GLPI, incluyendo los directorios de datos y configuración. Los respaldos se almacenan comprimidos en el dispositivo USB externo. Se comprueba la integridad de ambos archivos mediante gzip -t, obteniendo resultados correctos.</p>
+<h3 id="captura-e5-43-copia-de-configuraciones-relevantes-incluido-opnsense">CAPTURA E5-43 — Copia de configuraciones relevantes, incluido OPNsense</h3>
+<p><img alt="E5-43" src="../imagenes/entrega5/E5-43.jpg" /></p>
+<p>Se realizan copias de seguridad de las configuraciones de Ubuntu Server y OPNsense, almacenándolas en el dispositivo USB externo. Se verifica la integridad del archivo TAR de Ubuntu y la validez del XML exportado de OPNsense.</p>
+<h3 id="captura-e5-44-automatizacion-retencion-y-verificacion-de-copias">CAPTURA E5-44 — Automatización, retención y verificación de copias</h3>
+<p><img alt="E5-44.1" src="../imagenes/entrega5/E5-44.1.jpg" /></p>
+<p><img alt="E5-44.2" src="../imagenes/entrega5/E5-44.2.jpg" /></p>
+<p>Se configura un sistema automatizado de copias de seguridad mediante un script Bash y un temporizador de Systemd, programado para ejecutarse diariamente a las 02:00. El proceso realiza copias de Samba, MariaDB, GLPI y configuraciones de Ubuntu, comprueba la integridad de los archivos generados y aplica una política de retención de siete días. Las ejecuciones quedan registradas en un fichero de logs para facilitar su seguimiento y verificación.</p>
+<h2 id="9-pruebas-de-restauracion">9. Pruebas de restauración</h2>
+<p>Se han realizado pruebas de recuperación de documentos, bases de datos y archivos de GLPI en ubicaciones independientes, verificando su integridad sin sobrescribir los datos operativos.</p>
+<h3 id="captura-e5-45-restauracion-de-documentos-y-verificacion-de-contenido-y-permisos">CAPTURA E5-45 — Restauración de documentos y verificación de contenido y permisos</h3>
+<p><img alt="E5-45" src="../imagenes/entrega5/E5-45.jpg" /></p>
+<p>La prueba verifica la restauración de una copia de seguridad de Samba en un directorio temporal, sin alterar los datos originales. Se comprueba la integridad de los archivos mediante SHA-256 y se comparan los permisos, propietarios y grupos con los del sistema de origen. Ambas comprobaciones coinciden, por lo que la restauración se considera satisfactoria.</p>
+<h3 id="captura-e5-46-restauracion-de-mariadb-en-entorno-de-prueba">CAPTURA E5-46 — Restauración de MariaDB en entorno de prueba</h3>
+<p><img alt="E5-46" src="../imagenes/entrega5/E5-46.jpg" /></p>
+<p>La copia de seguridad de MariaDB se ha restaurado en una base de datos independiente denominada glpi_restauracion, sin modificar la base de datos operativa glpi.</p>
+<p>Se ha comprobado la integridad del archivo comprimido, la correspondencia del número de tablas entre ambas bases de datos y la integridad de las tablas recuperadas mediante mariadb-check.</p>
+<h3 id="captura-e5-47-verificacion-de-datos-recuperados-y-archivos-de-glpi">CAPTURA E5-47 — Verificación de datos recuperados y archivos de GLPI</h3>
+<p>Se ha comprobado la recuperación de los archivos de GLPI mediante SHA256 y la conservación de sus permisos. También se han comparado las bases de datos original y restaurada, obteniendo el mismo número de tablas y registros.</p>
+<p><img alt="E5-47" src="../imagenes/entrega5/E5-47.jpg" /></p>
+<h2 id="10-implementacion-idsips">10. Implementación IDS/IPS</h2>
+<p>Se ha implementado Suricata en OPNsense, verificando sus capacidades de detección y bloqueo mediante tráfico de prueba controlado. También se ha comprobado el consumo de recursos y el estado de los servicios tras su activación.</p>
+<h3 id="captura-e5-48-configuracion-idsips-y-reglas-activas">CAPTURA E5-48 — Configuración IDS/IPS y reglas activas</h3>
+<p><img alt="E5-48.1" src="../imagenes/entrega5/E5-48.1.jpg" /></p>
+<p><img alt="E5-48.2" src="../imagenes/entrega5/E5-48.2.jpg" /></p>
+<p>Se ha configurado Suricata en modo IDS sobre la interfaz LAN, incorporando el conjunto Emerging Scan, compuesto por 367 reglas. Se han revisado y habilitado reglas relacionadas con la detección de escaneos de red.</p>
+<h3 id="captura-e5-49-alerta-de-deteccion-de-trafico-de-prueba">CAPTURA E5-49 — Alerta de detección de tráfico de prueba</h3>
+<p><img alt="E5-49.1" src="../imagenes/entrega5/E5-49.1.jpg" /></p>
+<p><img alt="E5-49.2" src="../imagenes/entrega5/E5-49.2.jpg" /></p>
+<p>Se verifica el funcionamiento del IDS mediante una regla personalizada que genera una alerta ante una conexión desde 192.168.10.2 hacia 192.168.20.10 por el puerto 80. El tráfico se detecta sin bloquearse, conforme al modo IDS configurado.</p>
+<h3 id="captura-e5-50-bloqueo-ips-y-registro-correspondiente">CAPTURA E5-50 — Bloqueo IPS y registro correspondiente</h3>
+<p><img alt="E5-50.1" src="../imagenes/entrega5/E5-50.1.jpg" /></p>
+<p>Se configura Suricata en modo Netmap (IPS) sobre la interfaz LAN, habilitando la capacidad de bloqueo de tráfico.</p>
+<p>Una vez finalizada la prueba, se deshabilita la regla personalizada de bloqueo para restablecer las comunicaciones autorizadas, manteniendo Suricata operativo en modo IPS.</p>
+<p><img alt="E5-50.2" src="../imagenes/entrega5/E5-50.2.jpg" /></p>
+<p>Se configura una regla personalizada con acción Drop para bloquear el tráfico entre el equipo Windows y Ubuntu Server.</p>
+<p><img alt="E5-50.3" src="../imagenes/entrega5/E5-50.3.jpg" /></p>
+<p>Se comprueba que la conexión TCP desde Windows hacia Ubuntu Server por el puerto 80 resulta fallida tras activar la regla de bloqueo.</p>
+<p><img alt="E5-50.4" src="../imagenes/entrega5/E5-50.4.jpg" /></p>
+<p>Suricata registra el bloqueo del tráfico HTTP entre Windows y Ubuntu Server, confirmando el funcionamiento del modo IPS mediante la acción «blocked».</p>
+<h3 id="captura-e5-51-consumo-de-recursos-y-funcionamiento-de-servicios">CAPTURA E5-51 — Consumo de recursos y funcionamiento de servicios</h3>
+<p><img alt="E5-51.1" src="../imagenes/entrega5/E5-51.1.jpg" /></p>
+<p>Se comprueba el consumo de recursos de OPNsense tras activar el IPS, con una ocupación de memoria del 45,94 % y los servicios activos, sin observar saturación de recursos en el momento de la prueba.</p>
+<p><img alt="E5-51.2" src="../imagenes/entrega5/E5-51.2.jpg" /></p>
+<p>Se verifica que Apache, MariaDB, Samba, SSH y Rsyslog permanecen activos tras las pruebas de detección y bloqueo realizadas con Suricata.</p>
+<h2 id="11-plan-de-pruebas-y-cumplimiento-de-requisitos">11. Plan de pruebas y cumplimiento de requisitos</h2>
+<p>Se mantienen los identificadores originales P-01 a P-11 y se incorporan las pruebas P-12 a P-17 para verificar los requisitos adicionales de seguridad. La siguiente tabla recoge los procedimientos realizados, los resultados esperados, los resultados obtenidos y las referencias a las evidencias documentadas durante la implementación y validación de la infraestructura.</p>
+<table>
+<thead>
+<tr>
+<th>Prueba</th>
+<th>Requisito</th>
+<th>Procedimiento</th>
+<th>Resultado esperado</th>
+<th>Obtenido</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-01</td>
+<td>RS-02</td>
+<td>Acceder por HTTPS</td>
+<td>Acceso correcto</td>
+<td>Acceso correcto a GLPI mediante HTTPS, certificado de confianza y respuesta HTTP 200.</td>
+<td>E5-20 a E5-23</td>
+</tr>
+<tr>
+<td>P-02</td>
+<td>RS-02, RS-03</td>
+<td>SSH no autorizado</td>
+<td>Bloqueo registrado</td>
+<td>Conexión desde 192.168.10.3 bloqueada y registrada en OPNsense.</td>
+<td>E5-17, E5-18</td>
+</tr>
+<tr>
+<td>P-03</td>
+<td>RS-01</td>
+<td>Conectar a TCP/3306</td>
+<td>Denegado</td>
+<td>Acceso remoto denegado. MariaDB escucha únicamente en 127.0.0.1.</td>
+<td>E5-19, E5-31</td>
+</tr>
+<tr>
+<td>P-04</td>
+<td>RF-01, RF-02</td>
+<td>Probar cuentas y perfiles</td>
+<td>Permisos por rol</td>
+<td>Autenticación y restricciones de acceso verificadas para los cuatro perfiles de GLPI.</td>
+<td>E5-33, E5-34</td>
+</tr>
+<tr>
+<td>P-05</td>
+<td>RF-03, RF-04</td>
+<td>Crear ticket y activo; reiniciar</td>
+<td>Datos conservados</td>
+<td>Ticket, activo y relación entre ambos conservados tras el reinicio.</td>
+<td>E5-35, E5-36</td>
+</tr>
+<tr>
+<td>P-06</td>
+<td>RS-04</td>
+<td>Restaurar datos ficticios</td>
+<td>Datos recuperados</td>
+<td>Documentos y datos recuperados en un entorno independiente, conservando su integridad.</td>
+<td>E5-45 a E5-47</td>
+</tr>
+<tr>
+<td>P-07</td>
+<td>RS-05</td>
+<td>Revisar puertos y servicios</td>
+<td>Solo necesarios</td>
+<td>Servicios necesarios operativos y puertos revisados. Acceso remoto a MariaDB restringido.</td>
+<td>E5-29 a E5-32</td>
+</tr>
+<tr>
+<td>P-08</td>
+<td>Permisos Samba</td>
+<td>Acceso fiscal y laboral cruzado</td>
+<td>Fiscal permitido; laboral denegado</td>
+<td>El usuario fiscal1 accede a Fiscal y tiene denegado el acceso a Laboral.</td>
+<td>E5-08, E5-09</td>
+</tr>
+<tr>
+<td>P-09</td>
+<td>Permisos Samba</td>
+<td>Acceso laboral y fiscal cruzado</td>
+<td>Laboral permitido; fiscal denegado</td>
+<td>El usuario laboral1 accede a Laboral y tiene denegado el acceso a Fiscal.</td>
+<td>E5-10, E5-11</td>
+</tr>
+<tr>
+<td>P-10</td>
+<td>RS-02, RS-03</td>
+<td>SSH autorizado y no autorizado</td>
+<td>Permiso y bloqueo</td>
+<td>Acceso permitido desde 192.168.10.2 y bloqueado desde 192.168.10.3. Ambos eventos registrados.</td>
+<td>E5-16 a E5-18</td>
+</tr>
+<tr>
+<td>P-11</td>
+<td>RS-04</td>
+<td>Restaurar documentos y aplicación</td>
+<td>Recuperación verificable</td>
+<td>Documentos, base de datos y archivos de GLPI recuperados y comprobados mediante pruebas de integridad.</td>
+<td>E5-45 a E5-47</td>
+</tr>
+<tr>
+<td>P-12</td>
+<td>IPv6</td>
+<td>Revisar reglas y tráfico</td>
+<td>Sin vías no autorizadas</td>
+<td>Regla general IPv6 deshabilitada. Ausencia de direccionamiento y rutas IPv6 hacia otras redes en los elementos comprobados.</td>
+<td>E5-14, E5-15, E5-19</td>
+</tr>
+<tr>
+<td>P-13</td>
+<td>VPN</td>
+<td>Conectar desde red externa</td>
+<td>Túnel operativo</td>
+<td>Túnel WireGuard establecido desde la red externa simulada y arranque automático verificado.</td>
+<td>E5-24 a E5-26</td>
+</tr>
+<tr>
+<td>P-14</td>
+<td>VPN</td>
+<td>Probar recursos permitidos y restringidos</td>
+<td>Filtrado correcto</td>
+<td>HTTPS permitido. HTTP, SSH, SMB y MariaDB bloqueados y registrados.</td>
+<td>E5-27, E5-28</td>
+</tr>
+<tr>
+<td>P-15</td>
+<td>RS-04</td>
+<td>Verificar ejecución y retención de copias</td>
+<td>Copias íntegras</td>
+<td>Copias generadas y verificadas. Automatización diaria y retención de siete días configuradas.</td>
+<td>E5-40 a E5-44</td>
+</tr>
+<tr>
+<td>P-16</td>
+<td>IDS/IPS</td>
+<td>Generar tráfico de prueba</td>
+<td>Detección y bloqueo</td>
+<td>Detección en modo IDS y bloqueo efectivo en modo IPS, con registro de ambos eventos.</td>
+<td>E5-48 a E5-51</td>
+</tr>
+<tr>
+<td>P-17</td>
+<td>RS-03, RS-05</td>
+<td>Revisar logs y bastionado</td>
+<td>Eventos interpretados y medidas verificadas</td>
+<td>Registros analizados y medidas de bastionado aplicadas y comprobadas.</td>
+<td>E5-29 a E5-32, E5-37 a E5-39</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-incidencias-soluciones-y-limitaciones">12. Incidencias, soluciones y limitaciones</h2>
+<h3 id="121-incidencias-detectadas-y-soluciones-aplicadas">12.1. Incidencias detectadas y soluciones aplicadas</h3>
+<p>Durante la implementación y validación de la infraestructura se han identificado diferentes incidencias técnicas. Para su resolución se han utilizado herramientas de diagnóstico, revisión de configuraciones, análisis de registros y pruebas de conectividad.</p>
+<table>
+<thead>
+<tr>
+<th>Incidencia</th>
+<th>Causa</th>
+<th>Solución aplicada</th>
+<th>Verificación posterior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Imposibilidad de acceder al recurso Confidencial de Samba.</td>
+<td>Ruta incorrecta en smb.conf (/svr/ en lugar de /srv/).</td>
+<td>Análisis de registros mediante herramientas de diagnóstico y strace, corrección de la ruta y reinicio del servicio.</td>
+<td>Acceso correcto de Dirección y denegación a usuarios no autorizados. E5-13 y E5-38.</td>
+</tr>
+<tr>
+<td>Separación insuficiente de la documentación departamental.</td>
+<td>La estructura inicial únicamente contemplaba General y Confidencial.</td>
+<td>Creación de recursos Fiscal y Laboral, grupos específicos y permisos diferenciados.</td>
+<td>Pruebas de acceso autorizado y denegado. E5-03 a E5-13.</td>
+</tr>
+<tr>
+<td>Política IPv6 demasiado permisiva.</td>
+<td>Existencia de una regla general de autorización IPv6 en OPNsense.</td>
+<td>Deshabilitación de la regla y revisión del direccionamiento y las rutas.</td>
+<td>Comprobación de la configuración IPv6. E5-14, E5-15 y E5-19.</td>
+</tr>
+<tr>
+<td>Pérdida de la configuración del cliente VPN tras reiniciar.</td>
+<td>Utilización inicial de Alpine Linux en modo Live, sin instalación permanente.</td>
+<td>Instalación del sistema operativo en el disco virtual y nueva configuración del cliente WireGuard.</td>
+<td>Persistencia de archivos y configuración tras reiniciar. E5-24 y E5-26.</td>
+</tr>
+<tr>
+<td>WireGuard no se iniciaba automáticamente tras reiniciar Alpine Linux.</td>
+<td>Problema inicial con el registro del servicio y las dependencias de OpenRC.</td>
+<td>Configuración del servicio de arranque y actualización de la caché de dependencias mediante rc-update -u.</td>
+<td>Establecimiento automático del túnel tras reiniciar. E5-26.</td>
+</tr>
+<tr>
+<td>Dificultad para generar alertas mediante las reglas de detección de Suricata.</td>
+<td>El tráfico de escaneo generado no produjo las alertas esperadas.</td>
+<td>Revisión de reglas y configuración de una regla personalizada para realizar una prueba controlada.</td>
+<td>Detección en modo IDS y bloqueo en modo IPS. E5-49 y E5-50.</td>
+</tr>
+<tr>
+<td>Advertencias de PHP en los registros de Apache.</td>
+<td>Advertencias relacionadas con la optimización PCRE JIT.</td>
+<td>Revisión de los registros y comprobación del funcionamiento de GLPI.</td>
+<td>La aplicación permanece operativa durante las pruebas. E5-37.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="122-limitaciones-del-entorno">12.2. Limitaciones del entorno</h3>
+<p>La infraestructura se ha implementado en un entorno virtualizado que reproduce las necesidades de una pequeña asesoría. Aunque permite comprobar los requisitos planteados, presenta las siguientes limitaciones:</p>
+<p>Recursos físicos: las máquinas virtuales comparten los recursos del equipo anfitrión, que dispone de 12 GB de memoria RAM. Esta limitación condiciona el número de equipos que pueden ejecutarse simultáneamente y la realización de pruebas de carga intensivas.</p>
+<p>Entorno de red simulado: las redes de usuarios, servidores y acceso externo se reproducen mediante redes virtuales de VMware. La VPN se ha validado desde una red externa simulada, sin exposición directa a Internet.</p>
+<p>Certificado TLS: se utiliza un certificado autofirmado de laboratorio, incorporado al almacén de confianza del cliente. En un entorno de producción sería recomendable utilizar un certificado emitido por una autoridad de certificación reconocida o una infraestructura de certificación interna.</p>
+<p>Almacenamiento de copias: las copias de seguridad se almacenan en un dispositivo USB externo de 64 GB. No se dispone de un segundo almacenamiento independiente ni de copias externas a las instalaciones.</p>
+<p>Retención de copias: se ha configurado una ejecución diaria a las 02:00 y una retención de siete días. Se ha comprobado la ejecución del proceso y la integridad de las copias generadas, aunque no se ha completado un ciclo real de siete días.</p>
+<p>Restauración: se ha comprobado la recuperación de documentos, bases de datos y archivos de GLPI en ubicaciones independientes, sin realizar una recuperación completa de toda la infraestructura ante un desastre.</p>
+<p>IDS/IPS: las pruebas de Suricata se han realizado mediante tráfico controlado y reglas personalizadas. No se ha evaluado su eficacia frente a un conjunto amplio de amenazas ni bajo condiciones de carga propias de producción.</p>
+<p>Datos y usuarios: todos los documentos, cuentas, incidencias y activos utilizados son ficticios. No se ha tratado información personal o empresarial real.</p>
+<h3 id="123-desviaciones-y-ajustes-respecto-al-diseno-inicial">12.3. Desviaciones y ajustes respecto al diseño inicial</h3>
+<p>Durante el desarrollo del proyecto se han introducido ajustes respecto a la propuesta inicial, motivados por las necesidades detectadas durante la implementación, las observaciones de la profesora y las limitaciones del laboratorio.</p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Diseño inicial</th>
+<th>Implementación definitiva</th>
+<th>Justificación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direccionamiento de usuarios</td>
+<td>10.10.10.0/24</td>
+<td>192.168.10.0/24</td>
+<td>Adaptación al entorno virtual implementado.</td>
+</tr>
+<tr>
+<td>Direccionamiento de servidores</td>
+<td>10.10.20.0/24</td>
+<td>192.168.20.0/24</td>
+<td>Adaptación al entorno virtual implementado.</td>
+</tr>
+<tr>
+<td>Recursos de OPNsense</td>
+<td>3 GB de RAM</td>
+<td>2 GB de RAM</td>
+<td>Optimización del consumo de memoria del equipo anfitrión.</td>
+</tr>
+<tr>
+<td>Organización documental</td>
+<td>Separación departamental prevista; General y Confidencial implementados en la Entrega 4.</td>
+<td>General, Confidencial, Fiscal y Laboral.</td>
+<td>Adecuación a las necesidades de la asesoría y separación de permisos.</td>
+</tr>
+<tr>
+<td>Acceso remoto</td>
+<td>VPN prevista en el diseño.</td>
+<td>WireGuard con cliente Alpine Linux instalado de forma permanente.</td>
+<td>Validación del acceso remoto seguro y restringido.</td>
+</tr>
+<tr>
+<td>Administración de máquinas virtuales</td>
+<td>Consola de VMware.</td>
+<td>Administración mediante SSH desde Windows PowerShell.</td>
+<td>Facilitar la ejecución de comandos, reducir errores de introducción y mejorar la recogida de evidencias.</td>
+</tr>
+<tr>
+<td>Detección de intrusiones</td>
+<td>IDS/IPS previsto en el diseño.</td>
+<td>Suricata sobre OPNsense en modo Netmap (IPS).</td>
+<td>Incorporación de capacidades de detección y bloqueo de tráfico.</td>
+</tr>
+</tbody>
+</table>
+<p>Los ajustes realizados mantienen los objetivos originales de segmentación, seguridad, control de accesos y disponibilidad de los servicios, adaptando su implementación a los recursos disponibles.</p>
+<h2 id="13-repositorio-y-valoracion-de-la-entrega">13. Repositorio y valoración de la entrega</h2>
+<p>Repositorio: https://github.com/JCondeB/PIMAS-ASIR</p>
+<p>Documentación: https://jcondeb.github.io/PIMAS-ASIR/</p>
+<h3 id="captura-e5-52-entrega-5-publicada-en-github-pages">CAPTURA E5-52 — Entrega 5 publicada en GitHub Pages</h3>
+<p><img alt="E5-52 — Entrega 5 publicada en GitHub Pages" src="../imagenes/entrega5/E5-52.jpg" /></p>
+<p>Se comprueba la publicación de la Entrega 5 en GitHub Pages, integrada en la documentación general del proyecto PIMAS y accesible desde el menú de navegación.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
