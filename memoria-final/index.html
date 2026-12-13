@@ -1,0 +1,1787 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Proyecto Intermodular de ASIR">
+      
+      
+        <meta name="author" content="Jesús Conde">
+      
+      
+      
+        <link rel="prev" href="../entrega-5/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Memoria definitiva - PIMAS - Asesoría Tajo Gestión</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#diseno-e-implementacion-de-una-infraestructura-informatica-segura-para-una-asesoria" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="PIMAS - Asesoría Tajo Gestión" class="md-header__button md-logo" aria-label="PIMAS - Asesoría Tajo Gestión" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            PIMAS - Asesoría Tajo Gestión
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Memoria definitiva
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="PIMAS - Asesoría Tajo Gestión" class="md-nav__button md-logo" aria-label="PIMAS - Asesoría Tajo Gestión" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    PIMAS - Asesoría Tajo Gestión
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entrega-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrega 1 - Propuesta inicial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entrega-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrega 2 - Análisis y diseño
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entrega-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrega 3 - Entorno de virtualización
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entrega-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrega 4 - Implementación de servicios y seguridad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entrega-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entrega 5 - Seguridad, bastionado y verificación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memoria definitiva
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Memoria definitiva
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resumen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-contexto-empresarial-y-necesidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Contexto empresarial y necesidades
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-objetivos-alcance-y-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Objetivos, alcance y requisitos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-arquitectura-definitiva" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Arquitectura definitiva
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tecnologias-y-justificacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Tecnologías y justificación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-implementacion-y-administracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Implementación y administración
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Implementación y administración">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-organizacion-de-usuarios-y-documentacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Organización de usuarios y documentación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-seguridad-y-recuperacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Seguridad y recuperación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Seguridad y recuperación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-bastionado-y-registros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Bastionado y registros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-acceso-remoto-mediante-vpn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Acceso remoto mediante VPN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-deteccion-y-prevencion-de-intrusiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Detección y prevención de intrusiones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-copias-y-restauracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. Copias y restauración
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-planificacion-desviaciones-e-incidencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Planificación, desviaciones e incidencias
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Planificación, desviaciones e incidencias">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-incidencias-y-soluciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Incidencias y soluciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-evaluacion-de-requisitos-y-pruebas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Evaluación de requisitos y pruebas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Evaluación de requisitos y pruebas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-plan-de-pruebas-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Plan de pruebas final
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-evaluacion-de-objetivos-especificos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Evaluación de objetivos específicos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-integracion-de-conocimientos-de-asir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Integración de conocimientos de ASIR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-limitaciones-y-propuestas-de-mejora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Limitaciones y propuestas de mejora
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Limitaciones y propuestas de mejora">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-mejoras-propuestas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1. Mejoras propuestas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-viabilidad-y-proteccion-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2. Viabilidad y protección de datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-conclusiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Conclusiones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-fuentes-y-documentacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Fuentes y documentación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias-tecnicas-de-consulta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias técnicas de consulta
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resumen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-contexto-empresarial-y-necesidades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Contexto empresarial y necesidades
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-objetivos-alcance-y-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Objetivos, alcance y requisitos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-arquitectura-definitiva" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Arquitectura definitiva
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-tecnologias-y-justificacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Tecnologías y justificación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-implementacion-y-administracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Implementación y administración
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Implementación y administración">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-organizacion-de-usuarios-y-documentacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Organización de usuarios y documentación
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-seguridad-y-recuperacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Seguridad y recuperación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Seguridad y recuperación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-bastionado-y-registros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Bastionado y registros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-acceso-remoto-mediante-vpn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Acceso remoto mediante VPN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-deteccion-y-prevencion-de-intrusiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3. Detección y prevención de intrusiones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-copias-y-restauracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4. Copias y restauración
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-planificacion-desviaciones-e-incidencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Planificación, desviaciones e incidencias
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Planificación, desviaciones e incidencias">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-incidencias-y-soluciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1. Incidencias y soluciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-evaluacion-de-requisitos-y-pruebas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Evaluación de requisitos y pruebas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Evaluación de requisitos y pruebas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-plan-de-pruebas-final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1. Plan de pruebas final
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-evaluacion-de-objetivos-especificos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2. Evaluación de objetivos específicos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-integracion-de-conocimientos-de-asir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Integración de conocimientos de ASIR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-limitaciones-y-propuestas-de-mejora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Limitaciones y propuestas de mejora
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. Limitaciones y propuestas de mejora">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-mejoras-propuestas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1. Mejoras propuestas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-viabilidad-y-proteccion-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2. Viabilidad y protección de datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-conclusiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Conclusiones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-fuentes-y-documentacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Fuentes y documentación
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencias-tecnicas-de-consulta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referencias técnicas de consulta
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="diseno-e-implementacion-de-una-infraestructura-informatica-segura-para-una-asesoria">Diseño e implementación de una infraestructura informática segura para una asesoría</h1>
+<p>Asesoría Tajo Gestión, S. L. · Empresa ficticia en Talavera de la Reina</p>
+<p>Jesús Conde<br />
+IES Ribera del Tajo · Administración de Sistemas Informáticos en Red<br />
+Curso 2026–2027 · 14 de diciembre de 2026</p>
+<p>Repositorio: <a href="https://github.com/JCondeB/PIMAS-ASIR">https://github.com/JCondeB/PIMAS-ASIR</a><br />
+Documentación: <a href="https://jcondeb.github.io/PIMAS-ASIR/">https://jcondeb.github.io/PIMAS-ASIR/</a></p>
+<p><strong>Documentos definitivos:</strong> <a href="Memoria_PIMAS_Final.pdf">Descargar PDF</a> · <a href="Memoria_PIMAS_Final.docx">Descargar Word</a></p>
+<h2 id="resumen">Resumen</h2>
+<p>Se ha diseñado, implantado y validado un laboratorio que representa las necesidades de una asesoría de 18 empleados.</p>
+<p>La solución integra segmentación mediante OPNsense, Ubuntu Server, GLPI y MariaDB, compartición documental con Samba, HTTPS, VPN WireGuard, Suricata y copias de seguridad.</p>
+<p>Las 17 pruebas finales documentadas permiten evaluar el alcance funcional y de seguridad del prototipo, sin equipararlo a una infraestructura de producción.</p>
+<p>Esta memoria sintetiza las decisiones y resultados; las cinco entregas conservan el detalle técnico y las evidencias originales.</p>
+<p>Palabras clave: <strong>segmentación de redes, OPNsense, GLPI, seguridad perimetral, recuperación de datos</strong>.</p>
+<h2 id="1-contexto-empresarial-y-necesidades">1. Contexto empresarial y necesidades</h2>
+<p>Asesoría Tajo Gestión, S. L. es una empresa ficticia de una oficina y 18 trabajadores, distribuidos entre dirección/administración, fiscal-contable y laboral. Atiende a autónomos y pequeñas empresas y gestiona declaraciones tributarias, contratos, nóminas y datos identificativos. El escenario inicial supone un crecimiento sin revisión integral de la red, permisos poco diferenciados, acceso remoto sin procedimiento definido y recuperación insuficientemente comprobada. No se trata de una auditoría de una empresa real.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Necesidad</strong></th>
+<th><strong>Respuesta implantada</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Confidencialidad fiscal y laboral</td>
+<td>Carpetas y grupos Samba diferenciados</td>
+</tr>
+<tr>
+<td>Soporte interno e inventario</td>
+<td>GLPI con perfiles y MariaDB</td>
+</tr>
+<tr>
+<td>Control de comunicaciones</td>
+<td>Redes separadas y reglas OPNsense</td>
+</tr>
+<tr>
+<td>Acceso remoto</td>
+<td>WireGuard con acceso limitado a HTTPS</td>
+</tr>
+<tr>
+<td>Recuperación y trazabilidad</td>
+<td>Copias, restauración y revisión de registros</td>
+</tr>
+</tbody>
+</table>
+<p>La solución distingue la gestión documental de la gestión de incidencias. Los expedientes no se almacenan en GLPI: Samba proporciona el acceso a documentos y GLPI registra solicitudes internas y activos. Se emplean datos ficticios y cuentas representativas, no 18 puestos físicos. Véanse Entregas 1 y 2.</p>
+<h2 id="2-objetivos-alcance-y-requisitos">2. Objetivos, alcance y requisitos</h2>
+<p>Objetivo general: diseñar, implementar y validar una infraestructura segura proporcionada a las necesidades de una asesoría pequeña. Los objetivos específicos se concretan en los siguientes resultados verificables:</p>
+<p>OE-01. Separar usuarios y servidores y controlar los flujos entre redes.</p>
+<p>OE-02. Implantar gestión de incidencias e inventario con autenticación, perfiles y persistencia de datos.</p>
+<p>OE-03. Proteger los documentos mediante permisos departamentales diferenciados.</p>
+<p>OE-04. Restringir la administración y el acceso remoto, reforzar los servicios y revisar sus registros.</p>
+<p>OE-05. Automatizar las copias y comprobar la recuperación de datos.</p>
+<p>OE-06. Validar la detección y el bloqueo de tráfico de prueba y documentar el proceso.</p>
+<p>El alcance excluye el despliegue productivo, datos reales, desarrollo de software propio, alta disponibilidad, Active Directory completo, SIEM empresarial y certificación legal. La VPN inicialmente condicionada y el IDS/IPS inicialmente opcional se incorporaron al alcance final por evolución del proyecto y las indicaciones docentes.</p>
+<h2 id="3-arquitectura-definitiva">3. Arquitectura definitiva</h2>
+<p><img alt="E2-esquema-provisional" src="../imagenes/memoria-final/E2-esquema-provisional.png" /></p>
+<p><strong>Entrega 2 — Esquema lógico provisional. El diseño inicial contemplaba las redes 10.10.10.0/24 y 10.10.20.0/24; el esquema siguiente representa la implantación final.</strong></p>
+<p><img alt="arquitectura-definitiva" src="../imagenes/memoria-final/arquitectura-definitiva.png" /></p>
+<p>Figura 1. Arquitectura lógica definitiva del laboratorio. Las direcciones WAN corresponden a las observadas durante las pruebas y pueden variar por DHCP. El cliente temporal .3 representa un origen no autorizado; no es un puesto permanente.</p>
+<p>Windows 11 utiliza VMnet2 y una ruta a 192.168.20.0/24 vía 192.168.10.1. Ubuntu está conectado únicamente a VMnet3. Así, las comunicaciones entre usuarios y servidor atraviesan OPNsense. VMnet8 simula la red externa mediante NAT; no se ha publicado GLPI directamente en Internet.</p>
+<h2 id="4-tecnologias-y-justificacion">4. Tecnologías y justificación</h2>
+<table>
+<thead>
+<tr>
+<th><strong>Tecnología</strong></th>
+<th><strong>Justificación y alternativa</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VMware Workstation 16 Pro (16.2.4)</td>
+<td>Hipervisor disponible; redes virtuales diferenciadas sin adquirir equipos físicos. VirtualBox sería otra opción.</td>
+</tr>
+<tr>
+<td>OPNsense 26.7</td>
+<td>Filtrado por origen, destino y puerto, NAT, VPN, registros e IDS/IPS integrados. Alternativa: pfSense.</td>
+</tr>
+<tr>
+<td>Ubuntu Server 26.04.1</td>
+<td>Administración Linux, paquetes y servicios sin escritorio; alternativa Debian.</td>
+</tr>
+<tr>
+<td>Apache 2.4.66 y PHP 8.5.4</td>
+<td>Alojamiento de GLPI y TLS; Nginx sería una alternativa con configuración distinta.</td>
+</tr>
+<tr>
+<td>GLPI 12.0.2 y MariaDB 11.8.6</td>
+<td>Gestión de incidencias e inventario con persistencia relacional; no requiere desarrollar una aplicación propia.</td>
+</tr>
+<tr>
+<td>Samba</td>
+<td>Acceso SMB desde Windows y permisos Linux por grupos; más adecuado para carpetas compartidas que GLPI.</td>
+</tr>
+<tr>
+<td>WireGuard y Alpine</td>
+<td>Túnel cifrado y cliente ligero para simular acceso externo; OpenVPN sería otra opción.</td>
+</tr>
+<tr>
+<td>Suricata</td>
+<td>Detección y bloqueo integrados en OPNsense; prueba controlada de ambos modos.</td>
+</tr>
+<tr>
+<td>GitHub, Markdown y MkDocs</td>
+<td>Seguimiento de cambios y documentación publicada por fases.</td>
+</tr>
+</tbody>
+</table>
+<p>La elección de las tecnologías se ha basado en su adecuación a los requisitos y a los recursos disponibles.</p>
+<p>La segmentación mediante OPNsense permite aplicar una política común entre usuarios y servidores. Una única red plana dificultaría limitar el acceso a SSH y MariaDB desde los puestos ordinarios. El cortafuegos concentra el control de comunicaciones, mientras que los permisos de Linux, Samba y GLPI controlan qué puede hacer cada cuenta después de conectarse.</p>
+<p>Se eligió una aplicación existente para evitar dedicar el proyecto al desarrollo de software. GLPI resuelve la gestión de incidencias e inventario y Samba conserva la organización documental habitual de una oficina Windows. Esta separación evita utilizar el gestor de incidencias como repositorio de expedientes. La base de datos local reduce la exposición de un servicio que solo necesita consultar la aplicación web.</p>
+<p>WireGuard permite validar el acceso remoto sin publicar GLPI directamente en Internet. Limitar el túnel a HTTPS reduce los servicios alcanzables desde el exterior simulado. Suricata complementa el filtrado por puertos con inspección del tráfico. Las copias en soporte separado y las restauraciones de prueba permiten comprobar la recuperación de información ante errores o pérdidas del almacenamiento original.</p>
+<h2 id="5-implementacion-y-administracion">5. Implementación y administración</h2>
+<p>Se prepararon las máquinas virtuales, interfaces, rutas y conectividad antes de instalar servicios. OPNsense dispone de 2 GB de RAM y 2 vCPU; Ubuntu de 3 GB y 2 vCPU. El cliente Alpine utiliza 512 MB. El anfitrión tiene 12 GB de RAM, Intel Core i7-1065G7 y SSD NVMe de 475 GB. La Entrega 3 documenta la viabilidad inicial y la Entrega 4 la instalación de Apache, PHP, MariaDB, GLPI y Samba.</p>
+<p>GLPI se instaló mediante consola tras una incidencia de inicialización. MariaDB conserva usuarios, tickets y activos; la cuenta de aplicación tiene acceso a su base de datos y el servicio escucha en 127.0.0.1. Se verificó la persistencia de un ticket, un activo y su relación tras reiniciar.</p>
+<p><img alt="E3-VMnet3" src="../imagenes/memoria-final/E3-VMnet3.png" /></p>
+<p><strong>Entrega 3 — Configuración de VMnet3: red de servidores sin DHCP de VMware ni adaptador directo del anfitrión.</strong></p>
+<p>Apache recibe las peticiones del navegador y ejecuta la aplicación mediante PHP. GLPI consulta MariaDB con una cuenta de aplicación limitada a su base de datos; el cliente no necesita conectarse directamente al puerto 3306. La persistencia comprobada tras reiniciar permite distinguir una instalación accesible de una aplicación que conserva sus datos correctamente.</p>
+<p><img alt="E4-07" src="../imagenes/memoria-final/E4-07.png" /></p>
+<p><strong>E4-07 — Servicio MariaDB activo y versión instalada durante la implantación inicial.</strong></p>
+<p><img alt="E5-35.4" src="../imagenes/memoria-final/E5-35.4.png" /></p>
+<p><strong>E5-35.4 — Ticket y activo ficticios en GLPI.</strong></p>
+<h3 id="51-organizacion-de-usuarios-y-documentacion">5.1. Organización de usuarios y documentación</h3>
+<table>
+<thead>
+<tr>
+<th><strong>Perfil</strong></th>
+<th><strong>GLPI</strong></th>
+<th><strong>Samba</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fiscal</td>
+<td>Interfaz simplificada; tickets según permisos</td>
+<td>General y Fiscal</td>
+</tr>
+<tr>
+<td>Laboral</td>
+<td>Interfaz simplificada; tickets según permisos</td>
+<td>General y Laboral</td>
+</tr>
+<tr>
+<td>Dirección</td>
+<td>Interfaz estándar; sin administración de perfiles</td>
+<td>General, Confidencial, Fiscal y Laboral</td>
+</tr>
+<tr>
+<td>Técnico</td>
+<td>Gestión de tickets y activos; sin administración de perfiles</td>
+<td>No se ha validado un perfil Samba específico</td>
+</tr>
+</tbody>
+</table>
+<p>Los permisos de Samba se aplican mediante grupos y directorios propiedad de root con modo 2770 (setgid). Se verificó el acceso cruzado denegado entre fiscal y laboral y el acceso de dirección. Las cuentas Samba sin necesidad de consola tienen shell nologin. La administración del sistema se realiza mediante una cuenta separada.</p>
+<p><img alt="E5-09" src="../imagenes/memoria-final/E5-09.png" /></p>
+<p><strong>E5-09 — Acceso laboral denegado al usuario fiscal.</strong></p>
+<p><img alt="E4-16" src="../imagenes/memoria-final/E4-16.png" /></p>
+<p><strong>E4-16 — Política inicial de OPNsense, anterior a la revisión de IPv6 y a la incorporación de HTTPS y VPN.</strong></p>
+<h2 id="6-seguridad-y-recuperacion">6. Seguridad y recuperación</h2>
+<table>
+<thead>
+<tr>
+<th><strong>Flujo</strong></th>
+<th><strong>Política definitiva</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LAN → Ubuntu TCP 80/443</td>
+<td>Permitido; HTTP redirige a HTTPS</td>
+</tr>
+<tr>
+<td>LAN → Ubuntu TCP 445</td>
+<td>Permitido; permisos Samba controlan archivos</td>
+</tr>
+<tr>
+<td>192.168.10.2 → Ubuntu TCP 22</td>
+<td>Permitido; otros orígenes LAN denegados</td>
+</tr>
+<tr>
+<td>LAN → servidores, resto IPv4</td>
+<td>Bloqueado</td>
+</tr>
+<tr>
+<td>WAN simulada → OPNsense UDP 51820</td>
+<td>Permitido para WireGuard</td>
+</tr>
+<tr>
+<td>VPN 10.10.30.2 → Ubuntu TCP 443</td>
+<td>Permitido; resto IPv4 bloqueado</td>
+</tr>
+<tr>
+<td>MariaDB TCP 3306</td>
+<td>Escucha local; acceso remoto denegado</td>
+</tr>
+<tr>
+<td>IPv6</td>
+<td>Regla general de autorización deshabilitada</td>
+</tr>
+</tbody>
+</table>
+<p>El filtrado por IP no sustituye la autenticación individual. Se mantiene la salida necesaria de Ubuntu para actualizaciones, DNS y sincronización horaria. La regla de bloqueo hacia servidores precede a la autorización general IPv4 de LAN.</p>
+<p><img alt="E5-18" src="../imagenes/memoria-final/E5-18.png" /></p>
+<p><strong>E5-18 — Registro de SSH permitido y bloqueado.</strong></p>
+<h3 id="61-bastionado-y-registros">6.1. Bastionado y registros</h3>
+<p>Apache utiliza HTTPS con certificado autofirmado de laboratorio, confiado explícitamente en el cliente, TLS 1.2/1.3 y redirección HTTP. Se redujo la información expuesta por Apache, se deshabilitó TRACE y se añadieron cabeceras de seguridad. SSH restringe el acceso a la cuenta administrativa, impide acceso root y contraseñas vacías, y limita los intentos de autenticación. La autenticación mediante contraseña permanece habilitada.</p>
+<p>Samba exige firma y utiliza SMB2/3, sin acceso invitado. Se revisaron actualizaciones, servicios activos, puertos y registros de Apache, GLPI, SSH, Samba, MariaDB y OPNsense. No se implantó un SIEM ni se acredita centralización completa.</p>
+<p><img alt="E5-22" src="../imagenes/memoria-final/E5-22.png" /></p>
+<p><strong>E5-22 — Acceso HTTPS a GLPI.</strong></p>
+<h3 id="62-acceso-remoto-mediante-vpn">6.2. Acceso remoto mediante VPN</h3>
+<p>WireGuard establece un túnel entre Alpine y OPNsense. El cliente se instaló en disco para conservar configuración y claves, y se verificó el arranque automático. Las reglas permiten exclusivamente HTTPS al servidor desde la VPN; se comprobaron denegaciones de HTTP, SSH, SMB y MariaDB.</p>
+<p><img alt="E5-26.5" src="../imagenes/memoria-final/E5-26.5.png" /></p>
+<p><strong>E5-26.5 — Establecimiento del túnel WireGuard.</strong></p>
+<p><img alt="E5-28.1" src="../imagenes/memoria-final/E5-28.1.png" /></p>
+<p><strong>E5-28.1 — Restricción de acceso remoto.</strong></p>
+<h3 id="63-deteccion-y-prevencion-de-intrusiones">6.3. Detección y prevención de intrusiones</h3>
+<p>Suricata se configuró en LAN y se verificó una regla personalizada en modo alerta y posteriormente bloqueo Netmap IPS. La regla temporal de bloqueo se deshabilitó al finalizar la prueba, manteniendo el IPS activo. El ensayo no demuestra detección universal de ataques: el escaneo inicial no generó la alerta esperada y se recurrió a tráfico controlado para comprobar ambos modos.</p>
+<p><img alt="E5-50.4" src="../imagenes/memoria-final/E5-50.4.png" /></p>
+<p><strong>E5-50.4 — Registro de bloqueo IPS.</strong></p>
+<h3 id="64-copias-y-restauracion">6.4. Copias y restauración</h3>
+<p>Se utilizó un USB de 64 GB para separar las copias del almacenamiento original. Se generaron archivos de Samba conservando permisos y atributos, volcado lógico de MariaDB, archivos y configuración de GLPI y configuración de Ubuntu. OPNsense se exportó manualmente en XML. Un script y un temporizador systemd automatizan las copias del servidor a las 02:00 con retención configurada de siete días; no se verificó un ciclo completo de siete días.</p>
+<p><img alt="E5-44.2" src="../imagenes/memoria-final/E5-44.2.png" /></p>
+<p><strong>E5-44.2 — Verificación de copias.</strong></p>
+<p>La restauración se realizó en ubicaciones independientes: documentos con comparación SHA-256 y permisos, base de datos glpi_restauracion con comprobación de tablas e integridad y archivos de GLPI con verificación de contenido. Se valida recuperación de datos, no reconstrucción integral de todos los servicios desde cero. Evidencias E5-40 a E5-47.</p>
+<p><img alt="E5-45" src="../imagenes/memoria-final/E5-45.png" /></p>
+<p><strong>E5-45 — Restauración de documentos.</strong></p>
+<h2 id="7-planificacion-desviaciones-e-incidencias">7. Planificación, desviaciones e incidencias</h2>
+<table>
+<thead>
+<tr>
+<th><strong>Fase</strong></th>
+<th><strong>Resultado</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Desviación</strong></td>
+<td><strong>Motivo y efecto</strong></td>
+</tr>
+<tr>
+<td>16 octubre · E1</td>
+<td>Propuesta y alcance</td>
+</tr>
+<tr>
+<td>25 octubre · E2</td>
+<td>Requisitos, arquitectura, riesgos y pruebas previstas</td>
+</tr>
+<tr>
+<td>8 noviembre · E3</td>
+<td>Laboratorio y repositorio</td>
+</tr>
+<tr>
+<td>25 noviembre · E4</td>
+<td>Servicios, permisos y filtrado inicial</td>
+</tr>
+<tr>
+<td>9 diciembre · E5</td>
+<td>Seguridad, recuperación y 17 pruebas finales</td>
+</tr>
+<tr>
+<td>14 diciembre · memoria</td>
+<td>Síntesis y evaluación global</td>
+</tr>
+<tr>
+<td>10.10.10/20 → 192.168.10/20</td>
+<td>Adaptación al laboratorio; se mantiene separación lógica.</td>
+</tr>
+<tr>
+<td>File Browser previsto → Samba y GLPI</td>
+<td>Separar expedientes de incidencias e inventario; incorporar base de datos.</td>
+</tr>
+<tr>
+<td>OPNsense 3 → 2 GB</td>
+<td>Reducir presión de RAM del anfitrión; inicialmente alcanzó 96 %.</td>
+</tr>
+<tr>
+<td>General/Confidencial → cuatro carpetas</td>
+<td>Responder a separación fiscal y laboral.</td>
+</tr>
+<tr>
+<td>VPN e IDS/IPS incorporados</td>
+<td>Ampliación del alcance y validación de seguridad.</td>
+</tr>
+</tbody>
+</table>
+<p>El almacenamiento inicial de unos 39 GB libres aumentó a 271 GB tras retirar máquinas antiguas. La reducción de RAM de OPNsense permitió continuar con el laboratorio; la medición final de OPNsense fue 45,94 % de su memoria asignada, no del anfitrión. La tabla recoge los hitos establecidos en la planificación inicial.</p>
+<p>La planificación inicial priorizaba la segmentación, la aplicación y la recuperación de datos. La preparación del laboratorio permitió resolver primero las restricciones de almacenamiento y memoria; después se abordaron los servicios y finalmente las pruebas de seguridad. Esta secuencia evitó diagnosticar problemas de aplicación sobre una red todavía sin validar. La ampliación de VPN e IDS/IPS se incorporó una vez disponibles los servicios básicos, sin sustituir las pruebas previstas inicialmente.</p>
+<p>La revisión docente de la cuarta entrega tuvo consecuencias concretas: se añadieron carpetas Fiscal y Laboral, se comprobó SSH desde un segundo origen y se deshabilitó la autorización general IPv6. Estas modificaciones se verificaron en la quinta entrega. No se dispone de un registro horario completo para calcular desviaciones de esfuerzo o duración; la valoración se basa en los hitos y resultados documentados.</p>
+<h3 id="71-incidencias-y-soluciones">7.1. Incidencias y soluciones</h3>
+<table>
+<thead>
+<tr>
+<th><strong>Incidencia</strong></th>
+<th><strong>Solución y comprobación</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conectividad y DNS iniciales</td>
+<td>Revisión de reglas, rutas y resolución; actualizaciones verificadas (E3).</td>
+</tr>
+<tr>
+<td>Windows sin ruta a servidores</td>
+<td>Ruta vía OPNsense; conectividad y SSH comprobados (E3).</td>
+</tr>
+<tr>
+<td>GLPI 404/500 e inicialización BD</td>
+<td>Ajustes Apache y reescritura; instalación por consola (E4).</td>
+</tr>
+<tr>
+<td>php-imap no disponible</td>
+<td>Extensión opcional omitida; GLPI operativo (E4).</td>
+</tr>
+<tr>
+<td>Samba: /svr/ en vez de /srv/</td>
+<td>Diagnóstico de registros y strace; corrección y acceso verificado (E5-13,38).</td>
+</tr>
+<tr>
+<td>IPv6 permisivo</td>
+<td>Deshabilitar regla general y revisar rutas (E5-14,15,19).</td>
+</tr>
+<tr>
+<td>Alpine Live pierde configuración</td>
+<td>Instalación permanente; persistencia comprobada (E5-24,26).</td>
+</tr>
+<tr>
+<td>WireGuard no arranca automáticamente</td>
+<td>Registro del servicio y actualización OpenRC; reinicio correcto (E5-26).</td>
+</tr>
+<tr>
+<td>Escaneo no genera alerta Suricata</td>
+<td>Regla controlada de alerta y bloqueo (E5-49,50).</td>
+</tr>
+<tr>
+<td>Advertencias PHP PCRE JIT</td>
+<td>Revisión; GLPI operativo, advertencia no resuelta (E5-37).</td>
+</tr>
+</tbody>
+</table>
+<p>El seguimiento de incidencias permitió distinguir errores de configuración, restricciones de recursos y limitaciones de las pruebas. No se atribuye una causa definitiva al fallo inicial de OpenRC más allá de la corrección comprobada.</p>
+<h2 id="8-evaluacion-de-requisitos-y-pruebas">8. Evaluación de requisitos y pruebas</h2>
+<p>Los nueve requisitos identificados en la Entrega 2 se relacionan con las pruebas finales de la Entrega 5. El cumplimiento se refiere al prototipo y a las condiciones de ensayo documentadas.</p>
+<table>
+<thead>
+<tr>
+<th><strong>ID</strong></th>
+<th><strong>Requisito</strong></th>
+<th><strong>Pruebas / evidencias</strong></th>
+<th><strong>Estado</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RF-01</td>
+<td>Acceso autenticado</td>
+<td>P-04 · E5-33,34</td>
+<td>Verificado en laboratorio</td>
+</tr>
+<tr>
+<td>RF-02</td>
+<td>Perfiles diferenciados</td>
+<td>P-04 · E5-33,34</td>
+<td>Verificado en laboratorio</td>
+</tr>
+<tr>
+<td>RF-03</td>
+<td>Tickets y activos</td>
+<td>P-05 · E5-35,36</td>
+<td>Verificado en laboratorio</td>
+</tr>
+<tr>
+<td>RF-04</td>
+<td>Persistencia MariaDB</td>
+<td>P-05 · E5-35,36</td>
+<td>Verificado en laboratorio</td>
+</tr>
+<tr>
+<td>RS-01</td>
+<td>Separación mediante firewall</td>
+<td>P-03,10 · E5-16–19,31</td>
+<td>Verificado en laboratorio</td>
+</tr>
+<tr>
+<td>RS-02</td>
+<td>Web autorizado y administración restringida</td>
+<td>P-01,02,10 · E5-16–23</td>
+<td>Verificado en laboratorio</td>
+</tr>
+<tr>
+<td>RS-03</td>
+<td>Registro de decisiones</td>
+<td>P-02,10,17 · E5-17,18,37–39</td>
+<td>Verificado en laboratorio</td>
+</tr>
+<tr>
+<td>RS-04</td>
+<td>Copias y restauración</td>
+<td>P-06,11,15 · E5-40–47</td>
+<td>Verificado en laboratorio</td>
+</tr>
+<tr>
+<td>RS-05</td>
+<td>Bastionado básico</td>
+<td>P-07,17 · E5-29–32,37–39</td>
+<td>Verificado en laboratorio</td>
+</tr>
+<tr>
+<td>Ampliación</td>
+<td>Permisos departamentales</td>
+<td>P-08,09 · E5-08–13</td>
+<td>Verificado en laboratorio</td>
+</tr>
+<tr>
+<td>Ampliación</td>
+<td>IPv6</td>
+<td>P-12 · E5-14,15,19</td>
+<td>Verificado en laboratorio</td>
+</tr>
+<tr>
+<td>Ampliación</td>
+<td>VPN</td>
+<td>P-13,14 · E5-24–28</td>
+<td>Verificado en laboratorio</td>
+</tr>
+<tr>
+<td>Ampliación</td>
+<td>IDS/IPS</td>
+<td>P-16 · E5-48–51</td>
+<td>Verificado en laboratorio</td>
+</tr>
+</tbody>
+</table>
+<p>Los nueve requisitos iniciales cuentan con evidencias favorables dentro del alcance del laboratorio. La comprobación de copias no equivale a recuperación completa ante desastre, y el ensayo de IDS/IPS no equivale a una auditoría de seguridad exhaustiva.</p>
+<h3 id="81-plan-de-pruebas-final">8.1. Plan de pruebas final</h3>
+<table>
+<thead>
+<tr>
+<th><strong>Prueba</strong></th>
+<th><strong>Procedimiento / esperado</strong></th>
+<th><strong>Resultado obtenido</strong></th>
+<th><strong>Evidencia</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-01</td>
+<td>Acceder por HTTPS / Acceso correcto</td>
+<td>Acceso correcto a GLPI mediante HTTPS, certificado autofirmado reconocido como confiable por el cliente y respuesta HTTP 200.</td>
+<td>E5-20 a E5-23</td>
+</tr>
+<tr>
+<td>P-02</td>
+<td>SSH no autorizado / Bloqueo registrado</td>
+<td>Conexión desde 192.168.10.3 bloqueada y registrada en OPNsense.</td>
+<td>E5-17, E5-18</td>
+</tr>
+<tr>
+<td>P-03</td>
+<td>Conectar a TCP/3306 / Denegado</td>
+<td>Acceso remoto denegado. MariaDB escucha únicamente en 127.0.0.1.</td>
+<td>E5-19, E5-31</td>
+</tr>
+<tr>
+<td>P-04</td>
+<td>Probar cuentas y perfiles / Permisos por rol</td>
+<td>Autenticación y restricciones de acceso verificadas para los cuatro perfiles de GLPI.</td>
+<td>E5-33, E5-34</td>
+</tr>
+<tr>
+<td>P-05</td>
+<td>Crear ticket y activo; reiniciar / Datos conservados</td>
+<td>Ticket, activo y relación entre ambos conservados tras el reinicio.</td>
+<td>E5-35, E5-36</td>
+</tr>
+<tr>
+<td>P-06</td>
+<td>Restaurar datos ficticios / Datos recuperados</td>
+<td>Documentos y datos recuperados en un entorno independiente, conservando su integridad.</td>
+<td>E5-45 a E5-47</td>
+</tr>
+<tr>
+<td>P-07</td>
+<td>Revisar puertos y servicios / Solo necesarios</td>
+<td>Servicios necesarios operativos y puertos revisados. Acceso remoto a MariaDB restringido.</td>
+<td>E5-29 a E5-32</td>
+</tr>
+<tr>
+<td>P-08</td>
+<td>Acceso fiscal y laboral cruzado / Fiscal permitido; laboral denegado</td>
+<td>El usuario fiscal1 accede a Fiscal y tiene denegado el acceso a Laboral.</td>
+<td>E5-08, E5-09</td>
+</tr>
+<tr>
+<td>P-09</td>
+<td>Acceso laboral y fiscal cruzado / Laboral permitido; fiscal denegado</td>
+<td>El usuario laboral1 accede a Laboral y tiene denegado el acceso a Fiscal.</td>
+<td>E5-10, E5-11</td>
+</tr>
+<tr>
+<td>P-10</td>
+<td>SSH autorizado y no autorizado / Permiso y bloqueo</td>
+<td>Acceso permitido desde 192.168.10.2 y bloqueado desde 192.168.10.3. Ambos eventos registrados.</td>
+<td>E5-16 a E5-18</td>
+</tr>
+<tr>
+<td>P-11</td>
+<td>Restaurar documentos y aplicación / Recuperación verificable</td>
+<td>Documentos, base de datos y archivos de GLPI recuperados y comprobados mediante pruebas de integridad.</td>
+<td>E5-45 a E5-47</td>
+</tr>
+<tr>
+<td>P-12</td>
+<td>Revisar reglas y tráfico / Sin vías no autorizadas</td>
+<td>Regla general IPv6 deshabilitada. Ausencia de direccionamiento y rutas IPv6 hacia otras redes en los elementos comprobados.</td>
+<td>E5-14, E5-15, E5-19</td>
+</tr>
+<tr>
+<td>P-13</td>
+<td>Conectar desde red externa / Túnel operativo</td>
+<td>Túnel WireGuard establecido desde la red externa simulada y arranque automático verificado.</td>
+<td>E5-24 a E5-26</td>
+</tr>
+<tr>
+<td>P-14</td>
+<td>Probar recursos permitidos y restringidos / Filtrado correcto</td>
+<td>HTTPS permitido. HTTP, SSH, SMB y MariaDB bloqueados y registrados.</td>
+<td>E5-27, E5-28</td>
+</tr>
+<tr>
+<td>P-15</td>
+<td>Verificar ejecución y retención de copias / Copias íntegras</td>
+<td>Copias generadas y verificadas. Automatización diaria y retención de siete días configuradas.</td>
+<td>E5-40 a E5-44</td>
+</tr>
+<tr>
+<td>P-16</td>
+<td>Generar tráfico de prueba / Detección y bloqueo</td>
+<td>Detección en modo IDS y bloqueo efectivo en modo IPS, con registro de ambos eventos.</td>
+<td>E5-48 a E5-51</td>
+</tr>
+<tr>
+<td>P-17</td>
+<td>Revisar logs y bastionado / Eventos interpretados y medidas verificadas</td>
+<td>Registros analizados y medidas de bastionado aplicadas y comprobadas.</td>
+<td>E5-29 a E5-32, E5-37 a E5-39</td>
+</tr>
+</tbody>
+</table>
+<p>Fuente: Entrega 5, apartado 11. Las 17 pruebas documentadas presentan resultados favorables para los escenarios descritos. Las evidencias mantienen su numeración original.</p>
+<h3 id="82-evaluacion-de-objetivos-especificos">8.2. Evaluación de objetivos específicos</h3>
+<p>OE-01: alcanzado mediante segmentación y pruebas de filtrado P-02, P-03 y P-10.</p>
+<p>OE-02: alcanzado mediante autenticación, perfiles y persistencia P-04 y P-05.</p>
+<p>OE-03: alcanzado para las cuentas de prueba mediante P-08 y P-09.</p>
+<p>OE-04: alcanzado en el escenario simulado mediante P-01, P-10, P-12 a P-14 y P-17.</p>
+<p>OE-05: alcanzado para la recuperación de datos mediante P-06, P-11 y P-15; retención configurada, no observada durante siete días.</p>
+<p>OE-06: alcanzado mediante P-16 y la documentación de las cinco fases; no equivale a una evaluación exhaustiva de amenazas.</p>
+<h2 id="9-integracion-de-conocimientos-de-asir">9. Integración de conocimientos de ASIR</h2>
+<table>
+<thead>
+<tr>
+<th><strong>Ámbito formativo</strong></th>
+<th><strong>Aplicación en el proyecto</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planificación y administración de redes</td>
+<td>Direccionamiento, rutas, segmentación y filtrado.</td>
+</tr>
+<tr>
+<td>Implantación y administración de sistemas operativos</td>
+<td>Virtualización, Linux, usuarios, grupos, permisos y servicios systemd.</td>
+</tr>
+<tr>
+<td>Gestión y administración de bases de datos</td>
+<td>MariaDB, privilegios, persistencia, volcado y restauración.</td>
+</tr>
+<tr>
+<td>Implantación de aplicaciones web</td>
+<td>Apache, PHP, GLPI, HTTPS y resolución de errores.</td>
+</tr>
+<tr>
+<td>Servicios de red e Internet</td>
+<td>DNS, SSH, SMB, NAT y VPN.</td>
+</tr>
+<tr>
+<td>Seguridad y alta disponibilidad</td>
+<td>Mínimo privilegio, bastionado, registros, IDS/IPS y recuperación; alta disponibilidad fuera de alcance.</td>
+</tr>
+<tr>
+<td>Fundamentos de hardware</td>
+<td>Dimensionamiento, consumo de RAM y almacenamiento.</td>
+</tr>
+<tr>
+<td>Lenguajes de marcas y gestión de información</td>
+<td>Markdown, documentación web y configuración XML/YAML.</td>
+</tr>
+</tbody>
+</table>
+<p>El carácter integrador se observa en las dependencias entre servicios: GLPI necesita servidor web y base de datos, los usuarios acceden a través del firewall, los permisos protegen los documentos y las copias permiten recuperar información. La experiencia profesional en seguridad perimetral aporta un enfoque de validación de reglas mediante pruebas positivas, negativas y registros.</p>
+<h2 id="10-limitaciones-y-propuestas-de-mejora">10. Limitaciones y propuestas de mejora</h2>
+<p>El laboratorio no reproduce la concurrencia de 18 empleados ni dispone de redundancia de servidor, firewall o almacenamiento. El certificado es autofirmado, la WAN es simulada y las copias se conservan en un único soporte USB. No se han medido tiempos de recuperación, carga sostenida ni resistencia frente a un conjunto amplio de amenazas. No se ha certificado cumplimiento del RGPD o LOPDGDD.</p>
+<h3 id="101-mejoras-propuestas">10.1. Mejoras propuestas</h3>
+<table>
+<thead>
+<tr>
+<th><strong>Prioridad</strong></th>
+<th><strong>Mejora y finalidad</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alta</td>
+<td>Copias 3-2-1, cifrado y copia externa; probar restauración integral y medir RPO/RTO.</td>
+</tr>
+<tr>
+<td>Alta</td>
+<td>Certificados de confianza corporativa, gestión de claves y autenticación reforzada.</td>
+</tr>
+<tr>
+<td>Alta</td>
+<td>Separar administración de usuarios mediante una red dedicada; revisar accesos periódicamente.</td>
+</tr>
+<tr>
+<td>Media</td>
+<td>Monitorización centralizada, alertas y ajuste de firmas Suricata.</td>
+</tr>
+<tr>
+<td>Media</td>
+<td>Dimensionamiento con carga representativa de 18 usuarios y redundancia según necesidades.</td>
+</tr>
+<tr>
+<td>Media</td>
+<td>Procedimientos de altas/bajas, revisión de permisos y política de protección de datos.</td>
+</tr>
+</tbody>
+</table>
+<p>Estas actuaciones son propuestas futuras, no funcionalidades ya implantadas. La viabilidad económica de un despliegue real requeriría presupuesto de hardware, mantenimiento, soporte y almacenamiento; no se dispone de precios verificados para cuantificarlo.</p>
+<h3 id="102-viabilidad-y-proteccion-de-datos">10.2. Viabilidad y protección de datos</h3>
+<p>La solución es viable como prototipo con los recursos disponibles, pero el funcionamiento simultáneo de 18 puestos no se ha ensayado. En una implantación real habría que dimensionar servidor, almacenamiento, red y soporte según carga y necesidades de continuidad. El uso de componentes de código abierto reduce la dependencia de licencias de servidor, pero no elimina los costes de hardware, administración, mantenimiento, formación y respaldo. La estimación económica detallada queda fuera del alcance del proyecto.</p>
+<p>En una asesoría, la documentación fiscal y laboral requiere controlar quién puede acceder a cada expediente. Los grupos departamentales, el cifrado de comunicaciones, la restricción de administración y las copias verificadas son medidas técnicas que contribuyen a la confidencialidad, integridad y disponibilidad. Para un entorno real quedarían pendientes políticas de conservación, revisión de permisos, gestión de incidentes y evaluación de riesgos conforme al RGPD y la LOPDGDD. Las pruebas se realizaron con datos ficticios.</p>
+<h2 id="11-conclusiones">11. Conclusiones</h2>
+<p>El proyecto ha alcanzado el objetivo de construir y validar un prototipo que responde a las necesidades principales de la asesoría: separar usuarios y servidores, restringir comunicaciones, proteger documentación departamental y gestionar incidencias e inventario. La incorporación de HTTPS, WireGuard, Suricata y copias verificadas amplía la protección y la capacidad de recuperación previstas inicialmente.</p>
+<p>Las dificultades más relevantes fueron el consumo de memoria, la configuración de rutas, las dependencias de GLPI, los permisos de Samba y la persistencia del cliente VPN. Su resolución exigió comprobar registros y repetir pruebas, en lugar de limitarse a instalar servicios. La revisión docente permitió corregir la organización documental, validar SSH desde un origen no autorizado y cerrar la regla IPv6 permisiva.</p>
+<p>La principal aportación personal del proyecto es aplicar conjuntamente conocimientos de administración de sistemas y seguridad perimetral a un caso empresarial concreto. El resultado demuestra la integración funcional de los componentes en el laboratorio; para producción sería necesario ampliar las pruebas, la disponibilidad y los procedimientos de operación y recuperación.</p>
+<p>Desde mi perspectiva, el aprendizaje más relevante ha sido comprobar que la seguridad depende de la interacción entre las distintas capas. Una regla de firewall puede permitir el acceso a un servicio sin que ello deba conceder acceso a todos sus datos. Del mismo modo, un servicio activo no demuestra por sí solo que sus permisos, persistencia o recuperación funcionen correctamente. Por ello, las pruebas positivas y negativas y la consulta de registros han sido necesarias para valorar el resultado.</p>
+<p>La experiencia en seguridad perimetral me ha permitido aplicar un método de trabajo basado en identificar origen, destino y servicio, comprobar la política y contrastar el resultado con los registros. El proyecto ha ampliado ese enfoque a la administración Linux, la aplicación web, la base de datos y la recuperación de información. Si se trasladara la solución a una asesoría real, priorizaría la restauración integral, la separación de la administración y la evaluación de carga antes de incorporar usuarios y datos reales.</p>
+<h2 id="12-fuentes-y-documentacion">12. Fuentes y documentación</h2>
+<p>Documentación primaria del proyecto: las cinco entregas publicadas contienen configuraciones, capturas, incidencias y pruebas. Se mantienen como registro de la evolución del trabajo.</p>
+<p><img alt="E5-52" src="../imagenes/memoria-final/E5-52.png" /></p>
+<p><strong>E5-52 — Publicación en GitHub Pages.</strong></p>
+<p>Entrega 1. Propuesta inicial: <a href="https://jcondeb.github.io/PIMAS-ASIR/entrega-1/">https://jcondeb.github.io/PIMAS-ASIR/entrega-1/</a></p>
+<p>Entrega 2. Análisis y diseño: <a href="https://jcondeb.github.io/PIMAS-ASIR/entrega-2/">https://jcondeb.github.io/PIMAS-ASIR/entrega-2/</a></p>
+<p>Entrega 3. Preparación del entorno: <a href="https://jcondeb.github.io/PIMAS-ASIR/entrega-3/">https://jcondeb.github.io/PIMAS-ASIR/entrega-3/</a></p>
+<p>Entrega 4. Implementación de servicios y seguridad: <a href="https://jcondeb.github.io/PIMAS-ASIR/entrega-4/">https://jcondeb.github.io/PIMAS-ASIR/entrega-4/</a></p>
+<p>Entrega 5. Seguridad, bastionado y verificación: <a href="https://jcondeb.github.io/PIMAS-ASIR/entrega-5/">https://jcondeb.github.io/PIMAS-ASIR/entrega-5/</a></p>
+<p>Repositorio y fuentes Markdown: <a href="https://github.com/JCondeB/PIMAS-ASIR">https://github.com/JCondeB/PIMAS-ASIR</a></p>
+<h2 id="referencias-tecnicas-de-consulta">Referencias técnicas de consulta</h2>
+<p>OPNsense: <a href="https://docs.opnsense.org/">https://docs.opnsense.org/</a></p>
+<p>Ubuntu Server: <a href="https://documentation.ubuntu.com/server/">https://documentation.ubuntu.com/server/</a></p>
+<p>GLPI: <a href="https://glpi-project.org/">https://glpi-project.org/</a></p>
+<p>MariaDB: <a href="https://mariadb.com/kb/en/">https://mariadb.com/kb/en/</a></p>
+<p>Samba: <a href="https://www.samba.org/">https://www.samba.org/</a></p>
+<p>Apache HTTP Server: <a href="https://httpd.apache.org/docs/">https://httpd.apache.org/docs/</a></p>
+<p>WireGuard: <a href="https://www.wireguard.com/">https://www.wireguard.com/</a></p>
+<p>Suricata: <a href="https://docs.suricata.io/">https://docs.suricata.io/</a></p>
+<p>MkDocs: <a href="https://www.mkdocs.org/">https://www.mkdocs.org/</a></p>
+<p>Las referencias técnicas corresponden a documentación general de los productos utilizados. Los procedimientos concretos y los resultados de las pruebas se documentan en las cinco entregas enlazadas anteriormente.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
